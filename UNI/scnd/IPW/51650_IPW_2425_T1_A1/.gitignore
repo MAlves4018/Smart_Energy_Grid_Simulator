@@ -1,0 +1,17 @@
+# Ignorar ficheiros de sistema e pastas fora do projeto
+*.log
+*.tmp
+.DS_Store
+node_modules/
+*.class
+.idea/
+.gradle/
+*.iml
+# Ignorar ficheiros pessoais e de sistema
+*.vscode/
+*.VirtualBox/
+*.arduinoIDE/
+*.cache/
+*.bash_history
+*.gem/
+*.gnupg/
