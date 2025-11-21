@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36" version="29.1.0">
+  <diagram name="Page-1" id="1Df4xinEqVlbrw83G4e7">
+    <mxGraphModel dx="2084" dy="1208" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=16;fontStyle=1;align=center;verticalAlign=top;" value="Architecture Overview" vertex="1">
+          <mxGeometry height="40" width="660" x="99" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="clock" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="ClockService&#xa;- Publishes TimeTickMessage&#xa;- Handles start/pause/resume/speed" vertex="1">
+          <mxGeometry height="90" width="180" x="4" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="simContainer" parent="1" style="swimlane;rounded=1;html=1;childLayout=stackLayout;horizontal=1;resizeParent=1;resizeLast=0;collapsible=0;fillColor=#e1f5e1;strokeColor=#82b366;fontSize=11;" value="SimulatorHost / Meter Simulators (xN)" vertex="1">
+          <mxGeometry height="160" width="780" x="39" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="simSolar" parent="simContainer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" value="Solar Farm" vertex="1">
+          <mxGeometry height="137" width="130" y="23" as="geometry" />
+        </mxCell>
+        <mxCell id="simWind" parent="simContainer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" value="Wind Farm" vertex="1">
+          <mxGeometry height="137" width="130" x="130" y="23" as="geometry" />
+        </mxCell>
+        <mxCell id="simHydro" parent="simContainer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" value="Hydro Plant" vertex="1">
+          <mxGeometry height="137" width="130" x="260" y="23" as="geometry" />
+        </mxCell>
+        <mxCell id="simLoad1" parent="simContainer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" value="Industrial Furnace" vertex="1">
+          <mxGeometry height="137" width="130" x="390" y="23" as="geometry" />
+        </mxCell>
+        <mxCell id="simLoad2" parent="simContainer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" value="Office building" vertex="1">
+          <mxGeometry height="137" width="130" x="520" y="23" as="geometry" />
+        </mxCell>
+        <mxCell id="Da_sKvR5MxQVwP3hs1Es-1" parent="simContainer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" value="Production Line" vertex="1">
+          <mxGeometry height="137" width="130" x="650" y="23" as="geometry" />
+        </mxCell>
+        <mxCell id="rabbit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="RabbitMQ Message Broker&#xa;- Exchanges &amp; Queues&#xa;- time.ticks, meter.readings, meter.registry, energy.balance" vertex="1">
+          <mxGeometry height="110" width="290" x="194" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="aggregator" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" value="Grid Aggregator&#xa;- Maintains meter registry&#xa;- Aggregates production/consumption&#xa;- Publishes GridBalanceMessage" vertex="1">
+          <mxGeometry height="110" width="220" x="604" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#b3b3b3;fontSize=10;" value="All services are independent processes communicating asynchronously over RabbitMQ.&#xa;ClockService and Simulators never talk to each other directly; they only exchange messages via the broker.&#xa;The Aggregator consumes all readings and registry events and produces grid balance outputs." vertex="1">
+          <mxGeometry height="90" width="790" x="34" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="e_clock_rabbit" edge="1" parent="1" source="clock" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6c8ebf;fontSize=9;entryX=0.366;entryY=0.01;entryDx=0;entryDy=0;entryPerimeter=0;" target="rabbit" value="TimeTickMessage&#xa;+ control commands">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="280" />
+            </Array>
+            <mxPoint x="74" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rabbit_sims" edge="1" parent="1" source="rabbit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6c8ebf;fontSize=9;exitX=0.546;exitY=-0.007;exitDx=0;exitDy=0;exitPerimeter=0;" value="TimeTickMessage&#xa;(broadcast)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="334" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sims_rabbit" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;fontSize=9;" value="MeterRegistrationMessage&#xa;+ EnergyReadingMessage">
+          <mxGeometry relative="1" x="0.154" y="20" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="574" y="250" as="sourcePoint" />
+            <mxPoint x="364" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rabbit_agg" edge="1" parent="1" source="rabbit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d79b00;fontSize=9;" target="aggregator" value="MeterRegistrationMessage&#xa;+ EnergyReadingMessage">
+          <mxGeometry relative="1" x="-0.0667" y="-25" as="geometry">
+            <mxPoint x="-25" y="25" as="offset" />
+            <mxPoint x="414" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_agg_rabbit" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#d6b656;fontSize=9;dashed=1;" value="GridBalanceMessage">
+          <mxGeometry relative="1" x="0.0667" y="-10" as="geometry">
+            <mxPoint x="10" y="-10" as="offset" />
+            <Array as="points">
+              <mxPoint x="605" y="320" />
+              <mxPoint x="534" y="320" />
+              <mxPoint x="534" y="330" />
+            </Array>
+            <mxPoint x="604" y="320" as="sourcePoint" />
+            <mxPoint x="484" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shared" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;" value="Shared library&#xa;- Message contracts&#xa;- DTOs &amp; enums" vertex="1">
+          <mxGeometry height="70" width="190" x="324" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="e_shared_clock" edge="1" parent="1" source="shared" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#999999;dashed=1;fontSize=8;" target="clock">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="334" y="520" as="sourcePoint" />
+            <mxPoint x="74" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_shared_sims" edge="1" parent="1" source="shared" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#999999;dashed=1;fontSize=8;" target="simContainer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="419" y="420" />
+              <mxPoint x="494" y="420" />
+            </Array>
+            <mxPoint x="394" y="530" as="sourcePoint" />
+            <mxPoint x="434" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_shared_agg" edge="1" parent="1" source="shared" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#999999;dashed=1;fontSize=8;" target="aggregator">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="424" y="540" as="sourcePoint" />
+            <mxPoint x="644" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

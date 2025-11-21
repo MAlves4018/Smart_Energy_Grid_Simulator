@@ -1,0 +1,4 @@
+Scenario: 50 simulators (meterType=hydro)
+Start:    11/21/2025 11:06:43
+End:      11/21/2025 11:08:43
+Duration: 120 seconds
