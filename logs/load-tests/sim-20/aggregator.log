@@ -1,0 +1,48 @@
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\Miguel\UNI\5semestre\NET\Labs\Assignment2\Energy Meter Simulation
+info: GridAggregatorService[0]
+      Grid Aggregator is running. Waiting for readings and registry events...
+info: GridAggregatorService[0]
+      Registered meter hydro-006 (hydro #006) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-003 (hydro #003) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-005 (hydro #005) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-008 (hydro #008) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-009 (hydro #009) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-004 (hydro #004) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-002 (hydro #002) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-001 (hydro #001) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-007 (hydro #007) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-010 (hydro #010) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-011 (hydro #011) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-015 (hydro #015) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-013 (hydro #013) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-012 (hydro #012) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-014 (hydro #014) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-017 (hydro #017) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-019 (hydro #019) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-016 (hydro #016) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-018 (hydro #018) of type Producer
+info: GridAggregatorService[0]
+      Registered meter hydro-020 (hydro #020) of type Producer

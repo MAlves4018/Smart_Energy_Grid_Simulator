@@ -1,9 +1,34 @@
 ﻿using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Shared.Messages; // onde tens TimeTickMessage/ClockCommand/ClockControlMessage
+using Shared;
+using Shared.Messages;
+using Shared.Time;
 
 namespace ClockService;
+
+/*
+ * Summary:
+ *     Hosted service that publishes TimeTickMessage events to RabbitMQ based
+ *     on the configured simulation clock.
+ *
+ * Responsibilities:
+ *     - On startup, declare the common RabbitMQ topology via IRabbitMqService.
+ *     - Read SimulationConfiguration (start time and speed factor) from
+ *       IOptionsMonitor.
+ *     - Run a background loop that, on each iteration:
+ *         * Builds a TimeTickMessage with the current simulated time,
+ *           tick number and a fixed 15-minute interval.
+ *         * Publishes the tick to the "energy.time.tick" exchange.
+ *         * Advances the simulated time and waits in real time according to
+ *           the speed factor (e.g. 1s real = 15min simulated).
+ *
+ * Why this exists:
+ *     Assignment 02 requires a centralized ClockService that broadcasts
+ *     simulation time ticks to all simulators. This hosted service is a
+ *     straightforward implementation of that behavior using the shared
+ *     IRabbitMqService abstraction.
+ */
 
 public sealed class TickPublisherHostedService(
     ILogger<TickPublisherHostedService> log,
@@ -18,7 +43,7 @@ public sealed class TickPublisherHostedService(
         _cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         await bus.DeclareTopologyAsync(ct);
 
-        _ = RunAsync(_cts.Token); // fire-and-forget (host controla o ciclo de vida)
+        _ = RunAsync(_cts.Token);
     }
 
     public Task StopAsync(CancellationToken ct)
@@ -34,7 +59,6 @@ public sealed class TickPublisherHostedService(
         var tickNumber = 0L;
         var simInterval = TimeSpan.FromMinutes(15);
 
-        // intervalo real = 1s / SpeedFactor (ex.: SpeedFactor=1 → 1s por tick)
         var realDelay = TimeSpan.FromSeconds(1.0 / Math.Max(0.1, cfg.SpeedFactor));
 
         while (!ct.IsCancellationRequested)
@@ -50,18 +74,10 @@ public sealed class TickPublisherHostedService(
 
             log.LogInformation("Tick #{Tick} @ {Time}", tickNumber, simTime);
 
-            // avança o tempo simulado 15 minutos e espera no relógio real
             tickNumber++;
             simTime = simTime.Add(simInterval);
             try { await Task.Delay(realDelay, ct); }
             catch (TaskCanceledException) { /* ignore */ }
         }
     }
-}
-
-public sealed class SimulationConfiguration
-{
-    public TimeSpan TickInterval { get; set; } = TimeSpan.FromSeconds(1); // não usado acima, mas mantém
-    public DateTime StartTime { get; set; } = DateTime.UtcNow;
-    public double SpeedFactor { get; set; } = 1.0;
 }

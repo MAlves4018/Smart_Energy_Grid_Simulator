@@ -3,8 +3,30 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Shared;
 using Shared.Messages;
+using Shared.Time;
 
 namespace ClockService;
+
+/*
+ * Summary:
+ *     BackgroundService-based implementation of the centralized simulation clock.
+ *
+ * Responsibilities:
+ *     - Read SimulationConfiguration (start time and speed factor) from
+ *       IOptions<SimulationConfiguration>.
+ *     - Declare the RabbitMQ topology on startup via IRabbitMqService.
+ *     - Maintain internal state for the current simulated time and tick
+ *       counter.
+ *     - In a loop, publish TimeTickMessage events to the "energy.time.tick"
+ *       exchange, advance the simulated time by 15 minutes, and wait in
+ *       real time according to the configured speed factor.
+ *
+ * Why this exists:
+ *     This class provides a straightforward, stateful implementation of the
+ *     Assignment 02 clock requirements using BackgroundService. It is an
+ *     alternative to TickPublisherHostedService with the same overall
+ *     behavior but slightly different structure.
+ */
 
 public sealed class ClockHostedService : BackgroundService
 {

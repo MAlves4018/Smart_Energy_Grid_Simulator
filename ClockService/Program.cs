@@ -4,21 +4,39 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Shared.Messages;   // ⬅️ IMPORTANTE: interface vem do Shared
+
+/*
+ * Summary:
+ *     Bootstrap code for the centralized ClockService console application.
+ *
+ * Responsibilities:
+ *     - Create the default .NET generic host.
+ *     - Bind the "RabbitMQ" configuration section to RabbitConfig.
+ *     - Register RabbitMqService as the concrete implementation of
+ *       IRabbitMqService (singleton).
+ *     - Register ClockWorker as the hosted background service that
+ *       publishes ticks.
+ *
+ * Why this exists:
+ *     This is the hosting setup that turns the clock logic into a
+ *     long-running process. Switching to another clock implementation
+ *     (e.g. TickPublisherHostedService or ClockHostedService) only
+ *     requires changing the hosted service registration here.
+ */
 
 Host.CreateDefaultBuilder(args)
     .ConfigureServices((ctx, services) =>
     {
-        // 1) Bind às opções do RabbitMQ (appsettings.json -> "RabbitMQ")
+        //appsettings.json -> "RabbitMQ"
         services.Configure<RabbitConfig>(ctx.Configuration.GetSection("RabbitMQ"));
 
-        // 2) Regista o serviço com factory assíncrona (síncrona na entrada do DI)
+        //Registers service
         services.AddSingleton<IRabbitMqService>(sp =>
             RabbitMqService.CreateAsync(
                 sp.GetRequiredService<ILogger<RabbitMqService>>(),
                 sp.GetRequiredService<IOptionsMonitor<RabbitConfig>>()
             ).GetAwaiter().GetResult());
-
-        // 3) O worker/hosted service que usa o IRabbitMqService (se já tiveres, mantém)
         services.AddHostedService<ClockWorker>();
     })
     .Build()

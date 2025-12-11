@@ -1,0 +1,269 @@
+version: "3.9"
+
+services:
+  rabbitmq:
+    image: rabbitmq:4.0.6-management
+    container_name: energy-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-admin}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-admin123}
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - energy-net
+
+  clock:
+    build:
+      context: .
+      dockerfile: ClockService/Dockerfile
+    container_name: energy-clock
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: ${RABBITMQ_USER:-admin}
+      RabbitMQ__Password: ${RABBITMQ_PASS:-admin123}
+      Simulation__TickInterval: "00:00:01"    # 1s real-time por tick
+      Simulation__SpeedFactor: ${SIMULATION_SPEED:-1.0}
+      Logging__LogLevel__Default: ${LOG_LEVEL:-Information}
+    networks:
+      - energy-net
+    restart: unless-stopped
+
+  # -------------------------
+  # Simulators (SimulatorHost)
+  # -------------------------
+
+  solar-001:
+    build:
+      context: .
+      dockerfile: SimulatorHost/Dockerfile
+    container_name: energy-solar-001
+    environment:
+      METER_TYPE: solar
+      METER_ID: pv-001
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: ${RABBITMQ_USER:-admin}
+      RabbitMQ__Password: ${RABBITMQ_PASS:-admin123}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      clock:
+        condition: service_started
+    networks:
+      - energy-net
+    restart: unless-stopped
+
+  solar-002:
+    build:
+      context: .
+      dockerfile: SimulatorHost/Dockerfile
+    container_name: energy-solar-002
+    environment:
+      METER_TYPE: solar
+      METER_ID: pv-002
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: ${RABBITMQ_USER:-admin}
+      RabbitMQ__Password: ${RABBITMQ_PASS:-admin123}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      clock:
+        condition: service_started
+    networks:
+      - energy-net
+    restart: unless-stopped
+
+  wind-001:
+    build:
+      context: .
+      dockerfile: SimulatorHost/Dockerfile
+    container_name: energy-wind-001
+    environment:
+      METER_TYPE: wind
+      METER_ID: wind-001
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: ${RABBITMQ_USER:-admin}
+      RabbitMQ__Password: ${RABBITMQ_PASS:-admin123}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      clock:
+        condition: service_started
+    networks:
+      - energy-net
+    restart: unless-stopped
+
+  wind-002:
+    build:
+      context: .
+      dockerfile: SimulatorHost/Dockerfile
+    container_name: energy-wind-002
+    environment:
+      METER_TYPE: wind
+      METER_ID: wind-002
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: ${RABBITMQ_USER:-admin}
+      RabbitMQ__Password: ${RABBITMQ_PASS:-admin123}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      clock:
+        condition: service_started
+    networks:
+      - energy-net
+    restart: unless-stopped
+
+  hydro-001:
+    build:
+      context: .
+      dockerfile: SimulatorHost/Dockerfile
+    container_name: energy-hydro-001
+    environment:
+      METER_TYPE: hydro
+      METER_ID: hydro-001
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: ${RABBITMQ_USER:-admin}
+      RabbitMQ__Password: ${RABBITMQ_PASS:-admin123}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      clock:
+        condition: service_started
+    networks:
+      - energy-net
+    restart: unless-stopped
+
+  furnace-001:
+    build:
+      context: .
+      dockerfile: SimulatorHost/Dockerfile
+    container_name: energy-furnace-001
+    environment:
+      METER_TYPE: industrial-furnace
+      METER_ID: furnace-001
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: ${RABBITMQ_USER:-admin}
+      RabbitMQ__Password: ${RABBITMQ_PASS:-admin123}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      clock:
+        condition: service_started
+    networks:
+      - energy-net
+    restart: unless-stopped
+
+  furnace-002:
+    build:
+      context: .
+      dockerfile: SimulatorHost/Dockerfile
+    container_name: energy-furnace-002
+    environment:
+      METER_TYPE: industrial-furnace
+      METER_ID: furnace-002
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: ${RABBITMQ_USER:-admin}
+      RabbitMQ__Password: ${RABBITMQ_PASS:-admin123}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      clock:
+        condition: service_started
+    networks:
+      - energy-net
+    restart: unless-stopped
+
+  production-001:
+    build:
+      context: .
+      dockerfile: SimulatorHost/Dockerfile
+    container_name: energy-production-001
+    environment:
+      METER_TYPE: production-line
+      METER_ID: prod-001
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: ${RABBITMQ_USER:-admin}
+      RabbitMQ__Password: ${RABBITMQ_PASS:-admin123}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      clock:
+        condition: service_started
+    networks:
+      - energy-net
+    restart: unless-stopped
+
+  office-001:
+    build:
+      context: .
+      dockerfile: SimulatorHost/Dockerfile
+    container_name: energy-office-001
+    environment:
+      METER_TYPE: office-building
+      METER_ID: office-001
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: ${RABBITMQ_USER:-admin}
+      RabbitMQ__Password: ${RABBITMQ_PASS:-admin123}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      clock:
+        condition: service_started
+    networks:
+      - energy-net
+    restart: unless-stopped
+
+  # -------------------------
+  # Aggregator
+  # -------------------------
+
+  aggregator:
+    build:
+      context: .
+      dockerfile: Aggregator/Dockerfile
+    container_name: energy-aggregator
+    ports:
+      - "8081:8081"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: 5672
+      RabbitMQ__Username: ${RABBITMQ_USER:-admin}
+      RabbitMQ__Password: ${RABBITMQ_PASS:-admin123}
+      Logging__LogLevel__Default: ${LOG_LEVEL:-Information}
+    networks:
+      - energy-net
+    restart: unless-stopped
+
+# -------------------------
+# Networks & Volumes
+# -------------------------
+
+networks:
+  energy-net:
+    driver: bridge
+
+volumes:
+  rabbitmq_data:

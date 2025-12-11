@@ -1,0 +1,20 @@
+info: ClockService.RabbitMqService[0]
+      RabbitMQ async connection established to localhost:5672
+info: MeterSimulatorService[0]
+      Simulator configured: Type=hydro, Id=hydro-005, Name=hydro #005
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\Miguel\UNI\5semestre\NET\Labs\Assignment2\Energy Meter Simulation
+info: ClockService.RabbitMqService[0]
+      RabbitMQ topology declared successfully
+info: MeterSimulatorService[0]
+      Meter registered: hydro #005 (hydro-005) Type=Producer
+info: ClockService.RabbitMqService[0]
+      Declared and bound simulator time queue energy.simulator.hydro-005.time to exchange energy.time.tick
+info: ClockService.RabbitMqService[0]
+      Subscribed async consumer to queue: energy.simulator.hydro-005.time (Tag=amq.ctag-sbuLR6riv6MSTHOEthUfkQ)
+info: MeterSimulatorService[0]
+      Simulator for hydro #005 awaiting ticks on energy.simulator.hydro-005.time

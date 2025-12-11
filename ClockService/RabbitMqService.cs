@@ -4,15 +4,32 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
+using Shared.Messages;
 
 namespace ClockService;
 
-public interface IRabbitMqService : IAsyncDisposable
-{
-    Task DeclareTopologyAsync(CancellationToken ct = default);
-    Task PublishAsync<T>(string exchange, string routingKey, T message, CancellationToken ct = default);
-    Task<IDisposable> SubscribeAsync<T>(string queueName, Func<T, Task> handler, CancellationToken ct = default);
-}
+/*
+ * Summary:
+ *     Concrete implementation of IRabbitMqService for the energy simulation.
+ *
+ * Responsibilities:
+ *     - Manage the underlying RabbitMQ connection and channel.
+ *     - Provide an async factory (CreateAsync) that reads RabbitConfig from
+ *       options and opens the connection/channel.
+ *     - Declare the common AMQP topology (exchanges and queues) used by the
+ *       clock, simulators and aggregator in an idempotent way.
+ *     - Provide generic JSON-based PublishAsync<T> and SubscribeAsync<T>
+ *       methods for message publishing and consumption.
+ *     - Provide DeclareSimulatorTimeQueueAsync to create and bind the
+ *       per-simulator time queue to the "energy.time.tick" exchange.
+ *     - Dispose all RabbitMQ resources asynchronously on shutdown.
+ *
+ * Why this exists:
+ *     Instead of having each service (ClockService, simulator host, etc.)
+ *     re-implement RabbitMQ wiring, this shared service encapsulates all
+ *     connection management and messaging patterns in one place, improving
+ *     reuse, consistency and testability.
+ */
 
 public sealed class RabbitMqService : IRabbitMqService
 {
@@ -27,83 +44,281 @@ public sealed class RabbitMqService : IRabbitMqService
         _config = config;
         _connection = connection;
         _channel = channel;
+
+        // Log shutdown events to help diagnosing broker/connection issues.
+        _connection.ConnectionShutdownAsync += (_, ea) =>
+        {
+            _log.LogWarning("RabbitMQ connection shutdown: {ReplyText} (Code={ReplyCode})",
+                ea.ReplyText, ea.ReplyCode);
+            return Task.CompletedTask;
+        };
+
+        _channel.CallbackExceptionAsync += (_, ea) =>
+        {
+            _log.LogError(ea.Exception, "RabbitMQ channel callback exception");
+            return Task.CompletedTask;
+        };
     }
 
-    // Factory async (construção assíncrona)
-    public static async Task<RabbitMqService> CreateAsync(ILogger<RabbitMqService> log, IOptionsMonitor<RabbitConfig> cfg)
+    public async Task<string> DeclareSimulatorTimeQueueAsync(string meterId, CancellationToken ct = default)
     {
-        var config = cfg.Value;
+        var queueName = $"energy.simulator.{meterId}.time";
+
+        try
+        {
+            var q = await _channel.QueueDeclareAsync(
+                queue: queueName,
+                durable: true,
+                exclusive: false,
+                autoDelete: false,
+                cancellationToken: ct);
+
+            await _channel.QueueBindAsync(
+                queue: q.QueueName,
+                exchange: "energy.time.tick",
+                routingKey: "",
+                cancellationToken: ct);
+
+            _log.LogInformation(
+                "Declared and bound simulator time queue {Queue} to exchange {Exchange}",
+                q.QueueName, "energy.time.tick");
+
+            return q.QueueName;
+        }
+        catch (Exception ex)
+        {
+            _log.LogError(ex, "Failed to declare/bind simulator time queue for meter {MeterId}", meterId);
+            throw;
+        }
+    }
+
+    // Async factory with basic resilience settings.
+    public static async Task<RabbitMqService> CreateAsync(
+        ILogger<RabbitMqService> log,
+        IOptionsMonitor<RabbitConfig> cfg)
+    {
+        var config = cfg.CurrentValue;
         var factory = new ConnectionFactory
         {
             HostName = config.Host,
             Port = config.Port,
             UserName = config.Username,
-            Password = config.Password
+            Password = config.Password,
+
+            // Error-handling / resilience flags:
+            AutomaticRecoveryEnabled = true,      // reconnect on network failure
+            TopologyRecoveryEnabled = true,       // try to restore queues/bindings
+            NetworkRecoveryInterval = TimeSpan.FromSeconds(10),
         };
 
-        var connection = await factory.CreateConnectionAsync();
-        var channel = await connection.CreateChannelAsync();
+        try
+        {
+            var connection = await factory.CreateConnectionAsync();
+            var channel = await connection.CreateChannelAsync();
 
-        log.LogInformation("RabbitMQ async connection established to {Host}:{Port}", config.Host, config.Port);
-        return new RabbitMqService(log, config, connection, channel);
+            log.LogInformation("RabbitMQ async connection established to {Host}:{Port}", config.Host, config.Port);
+            return new RabbitMqService(log, config, connection, channel);
+        }
+        catch (Exception ex)
+        {
+            log.LogError(ex,
+                "Failed to establish RabbitMQ connection to {Host}:{Port} with user {User}",
+                config.Host, config.Port, config.Username);
+            throw;
+        }
     }
 
-    //  Criação de Exchanges e Queues
+    // Exchanges and Queues
     public async Task DeclareTopologyAsync(CancellationToken ct = default)
     {
-        await _channel.ExchangeDeclareAsync("energy.time.tick", ExchangeType.Fanout, durable: true, cancellationToken: ct);
-        await _channel.ExchangeDeclareAsync("energy.readings", ExchangeType.Topic, durable: true, cancellationToken: ct);
-        await _channel.ExchangeDeclareAsync("energy.registry", ExchangeType.Fanout, durable: true, cancellationToken: ct);
-        await _channel.ExchangeDeclareAsync("energy.balance", ExchangeType.Fanout, durable: true, cancellationToken: ct);
-        await _channel.QueueDeclareAsync("energy.time.control", durable: true, exclusive: false, autoDelete: false, cancellationToken: ct);
+        try
+        {
+            await _channel.ExchangeDeclareAsync("energy.time.tick", ExchangeType.Fanout, durable: true, cancellationToken: ct);
+            await _channel.ExchangeDeclareAsync("energy.readings", ExchangeType.Topic, durable: true, cancellationToken: ct);
+            await _channel.ExchangeDeclareAsync("energy.registry", ExchangeType.Fanout, durable: true, cancellationToken: ct);
+            await _channel.ExchangeDeclareAsync("energy.balance", ExchangeType.Fanout, durable: true, cancellationToken: ct);
 
-        _log.LogInformation("RabbitMQ topology declared successfully");
+            await _channel.QueueDeclareAsync(
+                queue: "energy.time.control",
+                durable: true,
+                exclusive: false,
+                autoDelete: false,
+                cancellationToken: ct);
+
+            // ===== Aggregator: readings queue =====
+            var readingsQueue = await _channel.QueueDeclareAsync(
+                queue: "energy.aggregator.readings",
+                durable: true,
+                exclusive: false,
+                autoDelete: false,
+                cancellationToken: ct);
+
+            await _channel.QueueBindAsync(
+                queue: readingsQueue.QueueName,
+                exchange: "energy.readings",
+                routingKey: "energy.readings.#",
+                cancellationToken: ct);
+
+            // ===== Aggregator: registry queue =====
+            var registryQueue = await _channel.QueueDeclareAsync(
+                queue: "energy.aggregator.registry",
+                durable: true,
+                exclusive: false,
+                autoDelete: false,
+                cancellationToken: ct);
+
+            await _channel.QueueBindAsync(
+                queue: registryQueue.QueueName,
+                exchange: "energy.registry",
+                routingKey: "",
+                cancellationToken: ct);
+
+            _log.LogInformation("RabbitMQ topology declared successfully");
+        }
+        catch (Exception ex)
+        {
+            _log.LogError(ex, "Failed to declare RabbitMQ topology");
+            throw;
+        }
     }
 
-    //  Publicar mensagens em JSON
+    // Publishes messages in JSON with basic error handling + logging.
     public async Task PublishAsync<T>(string exchange, string routingKey, T message, CancellationToken ct = default)
     {
         var json = JsonSerializer.Serialize(message);
         var body = Encoding.UTF8.GetBytes(json);
         var props = new BasicProperties { ContentType = "application/json" };
-        await _channel.BasicPublishAsync<BasicProperties>(
-            exchange: exchange,
-            routingKey: routingKey,
-            mandatory: false,
-            basicProperties: props,
-            body: body,
-            cancellationToken: ct
-        );
 
-        _log.LogDebug("Published message to {Exchange}: {Json}", exchange, json);
+        try
+        {
+            await _channel.BasicPublishAsync(
+                exchange: exchange,
+                routingKey: routingKey,
+                mandatory: false,
+                basicProperties: props,
+                body: body,
+                cancellationToken: ct
+            );
+
+            _log.LogDebug("Published message to {Exchange} with routing key {Key}: {Json}",
+                exchange, routingKey, json);
+        }
+        catch (Exception ex)
+        {
+            _log.LogError(ex,
+                "Failed to publish message to {Exchange} with routing key {Key}: {Json}",
+                exchange, routingKey, json);
+            throw;
+        }
     }
 
-    //  Subscrição assíncrona
-    public async Task<IDisposable> SubscribeAsync<T>(string queueName, Func<T, Task> handler, CancellationToken ct = default)
+    // Asynchronous subscription with per-message error handling.
+    public async Task<IDisposable> SubscribeAsync<T>(
+        string queueName,
+        Func<T, Task> handler,
+        CancellationToken ct = default)
     {
         var consumer = new AsyncEventingBasicConsumer(_channel);
+
         consumer.ReceivedAsync += async (_, ea) =>
         {
-            var json = Encoding.UTF8.GetString(ea.Body.ToArray());
-            var obj = JsonSerializer.Deserialize<T>(json)!;
-            await handler(obj);
-            await _channel.BasicAckAsync(ea.DeliveryTag, multiple: false, cancellationToken: ct);
+            // If the host is shutting down, avoid processing new messages.
+            if (ct.IsCancellationRequested)
+            {
+                return;
+            }
+
+            try
+            {
+                var json = Encoding.UTF8.GetString(ea.Body.ToArray());
+                var obj = JsonSerializer.Deserialize<T>(json);
+
+                if (obj is null)
+                {
+                    _log.LogWarning("Failed to deserialize message from queue {Queue} as {Type}. JSON: {Json}",
+                        queueName, typeof(T).Name, json);
+
+                    await _channel.BasicNackAsync(
+                        ea.DeliveryTag,
+                        multiple: false,
+                        requeue: false,
+                        cancellationToken: ct);
+                    return;
+                }
+
+                await handler(obj);
+
+                await _channel.BasicAckAsync(
+                    ea.DeliveryTag,
+                    multiple: false,
+                    cancellationToken: ct);
+            }
+            catch (Exception ex)
+            {
+                _log.LogError(ex,
+                    "Error handling message from queue {Queue}. DeliveryTag={Tag}",
+                    queueName, ea.DeliveryTag);
+
+                try
+                {
+                    // Do not requeue by default to avoid poison-message loops.
+                    await _channel.BasicNackAsync(
+                        ea.DeliveryTag,
+                        multiple: false,
+                        requeue: false,
+                        cancellationToken: ct);
+                }
+                catch (Exception nackEx)
+                {
+                    _log.LogWarning(nackEx,
+                        "Failed to Nack message from queue {Queue}. DeliveryTag={Tag}",
+                        queueName, ea.DeliveryTag);
+                }
+            }
         };
 
-        var consumerTag = await _channel.BasicConsumeAsync(queue: queueName, autoAck: false, consumer: consumer, cancellationToken: ct);
-        _log.LogInformation("Subscribed async consumer to queue: {Queue}", queueName);
+        var consumerTag = await _channel.BasicConsumeAsync(
+            queue: queueName,
+            autoAck: false,
+            consumer: consumer,
+            cancellationToken: ct);
 
-        return new Subscription(_channel, consumerTag);
+        _log.LogInformation("Subscribed async consumer to queue: {Queue} (Tag={Tag})", queueName, consumerTag);
+
+        // Tie subscription lifetime to IDisposable, and also to the cancellation token.
+        var subscription = new Subscription(_channel, consumerTag);
+        ct.Register(() =>
+        {
+            try
+            {
+                subscription.Dispose();
+            }
+            catch (Exception ex)
+            {
+                _log.LogWarning(ex, "Error cancelling consumer for queue {Queue}", queueName);
+            }
+        });
+
+        return subscription;
     }
 
-    //  Encerramento assíncrono
+    // Asynchronous closing 
     public async ValueTask DisposeAsync()
     {
         try
         {
-            await _channel.CloseAsync();
+            if (_channel.IsOpen)
+            {
+                await _channel.CloseAsync();
+            }
+
             await _channel.DisposeAsync();
-            await _connection.CloseAsync();
+
+            if (_connection.IsOpen)
+            {
+                await _connection.CloseAsync();
+            }
+
             await _connection.DisposeAsync();
         }
         catch (Exception ex)
@@ -119,8 +334,15 @@ public sealed class RabbitMqService : IRabbitMqService
         public void Dispose()
         {
             if (_disposed) return;
-            try { ch.BasicCancelAsync(tag); } catch { /* ignore */ }
             _disposed = true;
+
+            try
+            {
+                _ = ch.BasicCancelAsync(tag);
+            }
+            catch
+            {
+            }
         }
     }
 }

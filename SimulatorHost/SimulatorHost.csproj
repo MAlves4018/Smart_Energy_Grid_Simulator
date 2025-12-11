@@ -22,4 +22,10 @@
     <ProjectReference Include="..\Energy Meter Simulation\Energy Meter Simulation.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>CopyIfNewer</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

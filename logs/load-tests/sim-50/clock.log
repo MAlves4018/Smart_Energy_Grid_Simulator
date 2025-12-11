@@ -1,0 +1,258 @@
+info: ClockService.RabbitMqService[0]
+      RabbitMQ async connection established to localhost:5672
+info: ClockService.ClockWorker[0]
+      ClockWorker starting...
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\Miguel\UNI\5semestre\NET\Labs\Assignment2\Energy Meter Simulation
+info: ClockService.RabbitMqService[0]
+      RabbitMQ topology declared successfully
+info: ClockService.ClockWorker[0]
+      Published tick 0 at 2025-11-21T10:06:39.7589886Z
+info: ClockService.ClockWorker[0]
+      Published tick 1 at 2025-11-21T10:06:40.8117638Z
+info: ClockService.ClockWorker[0]
+      Published tick 2 at 2025-11-21T10:06:41.8274617Z
+info: ClockService.ClockWorker[0]
+      Published tick 3 at 2025-11-21T10:06:42.8452348Z
+info: ClockService.ClockWorker[0]
+      Published tick 4 at 2025-11-21T10:06:43.8637616Z
+info: ClockService.ClockWorker[0]
+      Published tick 5 at 2025-11-21T10:06:44.8866126Z
+info: ClockService.ClockWorker[0]
+      Published tick 6 at 2025-11-21T10:06:45.8881010Z
+info: ClockService.ClockWorker[0]
+      Published tick 7 at 2025-11-21T10:06:46.9184279Z
+info: ClockService.ClockWorker[0]
+      Published tick 8 at 2025-11-21T10:06:47.9254807Z
+info: ClockService.ClockWorker[0]
+      Published tick 9 at 2025-11-21T10:06:48.9289501Z
+info: ClockService.ClockWorker[0]
+      Published tick 10 at 2025-11-21T10:06:49.9359302Z
+info: ClockService.ClockWorker[0]
+      Published tick 11 at 2025-11-21T10:06:50.9438053Z
+info: ClockService.ClockWorker[0]
+      Published tick 12 at 2025-11-21T10:06:51.9531171Z
+info: ClockService.ClockWorker[0]
+      Published tick 13 at 2025-11-21T10:06:52.9629522Z
+info: ClockService.ClockWorker[0]
+      Published tick 14 at 2025-11-21T10:06:53.9784439Z
+info: ClockService.ClockWorker[0]
+      Published tick 15 at 2025-11-21T10:06:54.9904529Z
+info: ClockService.ClockWorker[0]
+      Published tick 16 at 2025-11-21T10:06:56.0055271Z
+info: ClockService.ClockWorker[0]
+      Published tick 17 at 2025-11-21T10:06:57.0659146Z
+info: ClockService.ClockWorker[0]
+      Published tick 18 at 2025-11-21T10:06:58.0787353Z
+info: ClockService.ClockWorker[0]
+      Published tick 19 at 2025-11-21T10:06:59.0861348Z
+info: ClockService.ClockWorker[0]
+      Published tick 20 at 2025-11-21T10:07:00.1161532Z
+info: ClockService.ClockWorker[0]
+      Published tick 21 at 2025-11-21T10:07:01.1234383Z
+info: ClockService.ClockWorker[0]
+      Published tick 22 at 2025-11-21T10:07:02.1320007Z
+info: ClockService.ClockWorker[0]
+      Published tick 23 at 2025-11-21T10:07:03.1446942Z
+info: ClockService.ClockWorker[0]
+      Published tick 24 at 2025-11-21T10:07:04.1549864Z
+info: ClockService.ClockWorker[0]
+      Published tick 25 at 2025-11-21T10:07:05.1724176Z
+info: ClockService.ClockWorker[0]
+      Published tick 26 at 2025-11-21T10:07:06.1839231Z
+info: ClockService.ClockWorker[0]
+      Published tick 27 at 2025-11-21T10:07:07.2084400Z
+info: ClockService.ClockWorker[0]
+      Published tick 28 at 2025-11-21T10:07:08.2133653Z
+info: ClockService.ClockWorker[0]
+      Published tick 29 at 2025-11-21T10:07:09.2209926Z
+info: ClockService.ClockWorker[0]
+      Published tick 30 at 2025-11-21T10:07:10.2435721Z
+info: ClockService.ClockWorker[0]
+      Published tick 31 at 2025-11-21T10:07:11.2532416Z
+info: ClockService.ClockWorker[0]
+      Published tick 32 at 2025-11-21T10:07:12.2724559Z
+info: ClockService.ClockWorker[0]
+      Published tick 33 at 2025-11-21T10:07:13.2918631Z
+info: ClockService.ClockWorker[0]
+      Published tick 34 at 2025-11-21T10:07:14.3483001Z
+info: ClockService.ClockWorker[0]
+      Published tick 35 at 2025-11-21T10:07:15.3693969Z
+info: ClockService.ClockWorker[0]
+      Published tick 36 at 2025-11-21T10:07:16.4012680Z
+info: ClockService.ClockWorker[0]
+      Published tick 37 at 2025-11-21T10:07:17.4252479Z
+info: ClockService.ClockWorker[0]
+      Published tick 38 at 2025-11-21T10:07:18.4805064Z
+info: ClockService.ClockWorker[0]
+      Published tick 39 at 2025-11-21T10:07:19.4892768Z
+info: ClockService.ClockWorker[0]
+      Published tick 40 at 2025-11-21T10:07:20.5183469Z
+info: ClockService.ClockWorker[0]
+      Published tick 41 at 2025-11-21T10:07:21.5443236Z
+info: ClockService.ClockWorker[0]
+      Published tick 42 at 2025-11-21T10:07:22.5763351Z
+info: ClockService.ClockWorker[0]
+      Published tick 43 at 2025-11-21T10:07:23.5849333Z
+info: ClockService.ClockWorker[0]
+      Published tick 44 at 2025-11-21T10:07:24.5878660Z
+info: ClockService.ClockWorker[0]
+      Published tick 45 at 2025-11-21T10:07:25.5969110Z
+info: ClockService.ClockWorker[0]
+      Published tick 46 at 2025-11-21T10:07:26.6013973Z
+info: ClockService.ClockWorker[0]
+      Published tick 47 at 2025-11-21T10:07:27.6118487Z
+info: ClockService.ClockWorker[0]
+      Published tick 48 at 2025-11-21T10:07:28.6259125Z
+info: ClockService.ClockWorker[0]
+      Published tick 49 at 2025-11-21T10:07:29.6267803Z
+info: ClockService.ClockWorker[0]
+      Published tick 50 at 2025-11-21T10:07:30.6418636Z
+info: ClockService.ClockWorker[0]
+      Published tick 51 at 2025-11-21T10:07:31.6433909Z
+info: ClockService.ClockWorker[0]
+      Published tick 52 at 2025-11-21T10:07:32.6506464Z
+info: ClockService.ClockWorker[0]
+      Published tick 53 at 2025-11-21T10:07:33.6638871Z
+info: ClockService.ClockWorker[0]
+      Published tick 54 at 2025-11-21T10:07:34.6696379Z
+info: ClockService.ClockWorker[0]
+      Published tick 55 at 2025-11-21T10:07:35.6702980Z
+info: ClockService.ClockWorker[0]
+      Published tick 56 at 2025-11-21T10:07:36.6808294Z
+info: ClockService.ClockWorker[0]
+      Published tick 57 at 2025-11-21T10:07:37.6853003Z
+info: ClockService.ClockWorker[0]
+      Published tick 58 at 2025-11-21T10:07:38.6997384Z
+info: ClockService.ClockWorker[0]
+      Published tick 59 at 2025-11-21T10:07:39.7121619Z
+info: ClockService.ClockWorker[0]
+      Published tick 60 at 2025-11-21T10:07:40.7223897Z
+info: ClockService.ClockWorker[0]
+      Published tick 61 at 2025-11-21T10:07:41.7287161Z
+info: ClockService.ClockWorker[0]
+      Published tick 62 at 2025-11-21T10:07:42.7433701Z
+info: ClockService.ClockWorker[0]
+      Published tick 63 at 2025-11-21T10:07:43.7558403Z
+info: ClockService.ClockWorker[0]
+      Published tick 64 at 2025-11-21T10:07:44.7603597Z
+info: ClockService.ClockWorker[0]
+      Published tick 65 at 2025-11-21T10:07:45.7684224Z
+info: ClockService.ClockWorker[0]
+      Published tick 66 at 2025-11-21T10:07:46.7700808Z
+info: ClockService.ClockWorker[0]
+      Published tick 67 at 2025-11-21T10:07:47.7759962Z
+info: ClockService.ClockWorker[0]
+      Published tick 68 at 2025-11-21T10:07:48.7789871Z
+info: ClockService.ClockWorker[0]
+      Published tick 69 at 2025-11-21T10:07:49.7843623Z
+info: ClockService.ClockWorker[0]
+      Published tick 70 at 2025-11-21T10:07:50.7906291Z
+info: ClockService.ClockWorker[0]
+      Published tick 71 at 2025-11-21T10:07:51.8001104Z
+info: ClockService.ClockWorker[0]
+      Published tick 72 at 2025-11-21T10:07:52.8047798Z
+info: ClockService.ClockWorker[0]
+      Published tick 73 at 2025-11-21T10:07:53.8136331Z
+info: ClockService.ClockWorker[0]
+      Published tick 74 at 2025-11-21T10:07:54.8139943Z
+info: ClockService.ClockWorker[0]
+      Published tick 75 at 2025-11-21T10:07:55.8209050Z
+info: ClockService.ClockWorker[0]
+      Published tick 76 at 2025-11-21T10:07:56.8359733Z
+info: ClockService.ClockWorker[0]
+      Published tick 77 at 2025-11-21T10:07:57.8451408Z
+info: ClockService.ClockWorker[0]
+      Published tick 78 at 2025-11-21T10:07:58.8552218Z
+info: ClockService.ClockWorker[0]
+      Published tick 79 at 2025-11-21T10:07:59.8559111Z
+info: ClockService.ClockWorker[0]
+      Published tick 80 at 2025-11-21T10:08:00.8689994Z
+info: ClockService.ClockWorker[0]
+      Published tick 81 at 2025-11-21T10:08:01.8788555Z
+info: ClockService.ClockWorker[0]
+      Published tick 82 at 2025-11-21T10:08:02.8922996Z
+info: ClockService.ClockWorker[0]
+      Published tick 83 at 2025-11-21T10:08:03.8929598Z
+info: ClockService.ClockWorker[0]
+      Published tick 84 at 2025-11-21T10:08:04.9058821Z
+info: ClockService.ClockWorker[0]
+      Published tick 85 at 2025-11-21T10:08:05.9191955Z
+info: ClockService.ClockWorker[0]
+      Published tick 86 at 2025-11-21T10:08:06.9243196Z
+info: ClockService.ClockWorker[0]
+      Published tick 87 at 2025-11-21T10:08:07.9391232Z
+info: ClockService.ClockWorker[0]
+      Published tick 88 at 2025-11-21T10:08:08.9542883Z
+info: ClockService.ClockWorker[0]
+      Published tick 89 at 2025-11-21T10:08:09.9691962Z
+info: ClockService.ClockWorker[0]
+      Published tick 90 at 2025-11-21T10:08:10.9762480Z
+info: ClockService.ClockWorker[0]
+      Published tick 91 at 2025-11-21T10:08:11.9866582Z
+info: ClockService.ClockWorker[0]
+      Published tick 92 at 2025-11-21T10:08:13.0003910Z
+info: ClockService.ClockWorker[0]
+      Published tick 93 at 2025-11-21T10:08:14.0017547Z
+info: ClockService.ClockWorker[0]
+      Published tick 94 at 2025-11-21T10:08:15.0085646Z
+info: ClockService.ClockWorker[0]
+      Published tick 95 at 2025-11-21T10:08:16.0094085Z
+info: ClockService.ClockWorker[0]
+      Published tick 96 at 2025-11-21T10:08:17.0235617Z
+info: ClockService.ClockWorker[0]
+      Published tick 97 at 2025-11-21T10:08:18.0265336Z
+info: ClockService.ClockWorker[0]
+      Published tick 98 at 2025-11-21T10:08:19.0361601Z
+info: ClockService.ClockWorker[0]
+      Published tick 99 at 2025-11-21T10:08:20.0387875Z
+info: ClockService.ClockWorker[0]
+      Published tick 100 at 2025-11-21T10:08:21.0484555Z
+info: ClockService.ClockWorker[0]
+      Published tick 101 at 2025-11-21T10:08:22.0534971Z
+info: ClockService.ClockWorker[0]
+      Published tick 102 at 2025-11-21T10:08:23.0632657Z
+info: ClockService.ClockWorker[0]
+      Published tick 103 at 2025-11-21T10:08:24.0760023Z
+info: ClockService.ClockWorker[0]
+      Published tick 104 at 2025-11-21T10:08:25.0851779Z
+info: ClockService.ClockWorker[0]
+      Published tick 105 at 2025-11-21T10:08:26.0871817Z
+info: ClockService.ClockWorker[0]
+      Published tick 106 at 2025-11-21T10:08:27.1017816Z
+info: ClockService.ClockWorker[0]
+      Published tick 107 at 2025-11-21T10:08:28.1061238Z
+info: ClockService.ClockWorker[0]
+      Published tick 108 at 2025-11-21T10:08:29.1077308Z
+info: ClockService.ClockWorker[0]
+      Published tick 109 at 2025-11-21T10:08:30.1233969Z
+info: ClockService.ClockWorker[0]
+      Published tick 110 at 2025-11-21T10:08:31.1297041Z
+info: ClockService.ClockWorker[0]
+      Published tick 111 at 2025-11-21T10:08:32.1302766Z
+info: ClockService.ClockWorker[0]
+      Published tick 112 at 2025-11-21T10:08:33.1338937Z
+info: ClockService.ClockWorker[0]
+      Published tick 113 at 2025-11-21T10:08:34.1388907Z
+info: ClockService.ClockWorker[0]
+      Published tick 114 at 2025-11-21T10:08:35.1548183Z
+info: ClockService.ClockWorker[0]
+      Published tick 115 at 2025-11-21T10:08:36.1690409Z
+info: ClockService.ClockWorker[0]
+      Published tick 116 at 2025-11-21T10:08:37.1755436Z
+info: ClockService.ClockWorker[0]
+      Published tick 117 at 2025-11-21T10:08:38.1848559Z
+info: ClockService.ClockWorker[0]
+      Published tick 118 at 2025-11-21T10:08:39.1909896Z
+info: ClockService.ClockWorker[0]
+      Published tick 119 at 2025-11-21T10:08:40.2003362Z
+info: ClockService.ClockWorker[0]
+      Published tick 120 at 2025-11-21T10:08:41.2051352Z
+info: ClockService.ClockWorker[0]
+      Published tick 121 at 2025-11-21T10:08:42.2079723Z
+info: ClockService.ClockWorker[0]
+      Published tick 122 at 2025-11-21T10:08:43.2170649Z
