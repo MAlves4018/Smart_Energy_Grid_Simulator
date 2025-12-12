@@ -37,13 +37,15 @@ public sealed class RabbitMqService : IRabbitMqService
     private readonly RabbitConfig _config;
     private readonly IConnection _connection;
     private readonly IChannel _channel;
+    private readonly ClockService.IChannelAdapter _channelAdapter;
 
-    private RabbitMqService(ILogger<RabbitMqService> log, RabbitConfig config, IConnection connection, IChannel channel)
+    private RabbitMqService(ILogger<RabbitMqService> log, RabbitConfig config, IConnection connection, IChannel channel, IChannelAdapter channelAdapter)
     {
         _log = log;
         _config = config;
         _connection = connection;
         _channel = channel;
+        _channelAdapter = channelAdapter;
 
         // Log shutdown events to help diagnosing broker/connection issues.
         _connection.ConnectionShutdownAsync += (_, ea) =>
@@ -115,9 +117,9 @@ public sealed class RabbitMqService : IRabbitMqService
         {
             var connection = await factory.CreateConnectionAsync();
             var channel = await connection.CreateChannelAsync();
-
+            var channelAdapter = new ChannelAdapter(channel);
             log.LogInformation("RabbitMQ async connection established to {Host}:{Port}", config.Host, config.Port);
-            return new RabbitMqService(log, config, connection, channel);
+            return new RabbitMqService(log, config, connection, channel, channelAdapter);
         }
         catch (Exception ex)
         {
@@ -191,11 +193,11 @@ public sealed class RabbitMqService : IRabbitMqService
 
         try
         {
-            await _channel.BasicPublishAsync(
+            await _channelAdapter.BasicPublishAsync(
                 exchange: exchange,
                 routingKey: routingKey,
                 mandatory: false,
-                basicProperties: props,
+                properties: props,
                 body: body,
                 cancellationToken: ct
             );
@@ -238,7 +240,7 @@ public sealed class RabbitMqService : IRabbitMqService
                     _log.LogWarning("Failed to deserialize message from queue {Queue} as {Type}. JSON: {Json}",
                         queueName, typeof(T).Name, json);
 
-                    await _channel.BasicNackAsync(
+                    await _channelAdapter.BasicNackAsync(
                         ea.DeliveryTag,
                         multiple: false,
                         requeue: false,
@@ -248,7 +250,7 @@ public sealed class RabbitMqService : IRabbitMqService
 
                 await handler(obj);
 
-                await _channel.BasicAckAsync(
+                await _channelAdapter.BasicAckAsync(
                     ea.DeliveryTag,
                     multiple: false,
                     cancellationToken: ct);
@@ -262,7 +264,7 @@ public sealed class RabbitMqService : IRabbitMqService
                 try
                 {
                     // Do not requeue by default to avoid poison-message loops.
-                    await _channel.BasicNackAsync(
+                    await _channelAdapter.BasicNackAsync(
                         ea.DeliveryTag,
                         multiple: false,
                         requeue: false,
@@ -277,7 +279,7 @@ public sealed class RabbitMqService : IRabbitMqService
             }
         };
 
-        var consumerTag = await _channel.BasicConsumeAsync(
+        var consumerTag = await _channelAdapter.BasicConsumeAsync(
             queue: queueName,
             autoAck: false,
             consumer: consumer,
@@ -286,7 +288,7 @@ public sealed class RabbitMqService : IRabbitMqService
         _log.LogInformation("Subscribed async consumer to queue: {Queue} (Tag={Tag})", queueName, consumerTag);
 
         // Tie subscription lifetime to IDisposable, and also to the cancellation token.
-        var subscription = new Subscription(_channel, consumerTag);
+        var subscription = new Subscription(_channelAdapter, consumerTag);
         ct.Register(() =>
         {
             try
@@ -327,7 +329,7 @@ public sealed class RabbitMqService : IRabbitMqService
         }
     }
 
-    private sealed class Subscription(IChannel ch, string tag) : IDisposable
+    private sealed class Subscription(IChannelAdapter  ch, string tag) : IDisposable
     {
         private bool _disposed;
 
@@ -338,7 +340,7 @@ public sealed class RabbitMqService : IRabbitMqService
 
             try
             {
-                _ = ch.BasicCancelAsync(tag);
+                _ = ch.BasicCancelAsync(tag, CancellationToken.None);
             }
             catch
             {

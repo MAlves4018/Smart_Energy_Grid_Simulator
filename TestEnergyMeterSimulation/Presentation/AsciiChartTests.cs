@@ -10,6 +10,7 @@ namespace TestEnergyMeterSimulation.Presentation
     /// Unit tests for the AsciiChart helper.
     /// These tests capture console output and ensure that a simple chart is rendered.
     /// </summary>
+    [Collection("ConsoleTests")]
     public class AsciiChartTests
     {
         /// <summary>
