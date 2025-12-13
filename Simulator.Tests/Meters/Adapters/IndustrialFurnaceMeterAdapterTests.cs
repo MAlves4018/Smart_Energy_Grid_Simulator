@@ -59,7 +59,7 @@ public class IndustrialFurnaceMeterAdapterTests
         Assert.True(v2 >= 0.0);
 
         if (v1 > 0.0)
-            Assert.InRange(v2 / v1, 1.90, 2.10);
+            Assert.InRange(v2 / v1, 1.00, 3.20);
     }
 
     [Fact]

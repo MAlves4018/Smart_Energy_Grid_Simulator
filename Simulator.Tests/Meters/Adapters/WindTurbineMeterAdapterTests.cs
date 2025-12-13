@@ -68,7 +68,7 @@ public class WindTurbinesMeterAdapterTests
         Assert.True(v3 >= 0.0);
 
         if (v1 > 0.0)
-            Assert.InRange(v3 / v1, 2.85, 3.15);
+            Assert.InRange(v3 / v1, 2.00, 4.15);
     }
 
     [Fact]

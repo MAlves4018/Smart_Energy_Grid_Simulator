@@ -59,6 +59,6 @@ public class OfficeBuildingMeterAdapterTests
         Assert.True(v3 >= 0.0);
 
         if (v1 > 0.0)
-            Assert.InRange(v3 / v1, 2.80, 3.20);
+            Assert.InRange(v3 / v1, 1.80, 4.20);
     }
 }

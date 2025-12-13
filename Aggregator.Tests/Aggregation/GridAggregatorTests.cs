@@ -13,13 +13,27 @@ using RabbitMQ.Client;
 using Shared;
 using Shared.Messages;
 using Xunit;
+using Microsoft.Extensions.Options;
+using Shared.Configuration;
 
 namespace Aggregator.Tests.Aggregation;
 
 public sealed class GridAggregatorServiceTests
 {
-    private static Aggregator.GridAggregatorService CreateSut()
-        => new Aggregator.GridAggregatorService(NullLogger<Aggregator.GridAggregatorService>.Instance);
+    private static Aggregator.GridAggregatorService CreateSut(RabbitMqOptions? opts = null)
+    {
+        var options = Options.Create(opts ?? new RabbitMqOptions
+        {
+            Host = "rabbitmq",
+            Port = 5672,
+            Username = "admin",
+            Password = "admin123"
+        });
+
+        return new Aggregator.GridAggregatorService(
+            NullLogger<Aggregator.GridAggregatorService>.Instance,
+            options);
+    }
 
     private static Task InvokeHandleReadingAsync(
         Aggregator.GridAggregatorService sut,

@@ -2,55 +2,50 @@
 using System.Text.Json;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using Shared;
+using Shared.Configuration;
 using Shared.Messages;
-
-/*
- * Summary:
- *     Background service that aggregates energy readings from all simulators
- *     and publishes a per-tick grid balance.
- *
- * Responsibilities:
- *     - Connect to RabbitMQ and declare the required exchanges and queues
- *       for readings, meter registry and grid balance.
- *     - Consume MeterRegistrationMessage events to maintain a map of meter
- *       ids to MeterType (producer vs. consumer).
- *     - Consume EnergyReadingMessage events and, for each simulated
- *       timestamp, accumulate total production, total consumption and the
- *       set of active meters.
- *     - Detect when the timestamp changes, publish a GridBalanceMessage to
- *       the "energy.balance" exchange, and reset accumulators for the next
- *       tick.
- *
- * Why this exists:
- *     This service implements the "Grid Aggregator" required by Assignment 02:
- *     a process that listens to all meter readings, keeps per-tick statistics
- *     of the distributed energy grid, and exposes the current balance as a
- *     stream of messages for monitoring or further processing.
- */
 
 namespace Aggregator;
 
-public sealed class GridAggregatorService(ILogger<GridAggregatorService> log) : BackgroundService
+public sealed class GridAggregatorService(
+    ILogger<GridAggregatorService> log,
+    IOptions<RabbitMqOptions> mqOptions
+) : BackgroundService
 {
+    private readonly RabbitMqOptions _mq = mqOptions.Value;
+
     private double _totalProduction;
     private double _totalConsumption;
     private DateTime _currentTimestamp;
-    private readonly HashSet<string> _activeMeters = new();
 
+    private readonly HashSet<string> _activeMeters = new();
     private readonly Dictionary<string, MeterType> _meterTypes = new();
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        var factory = new ConnectionFactory { HostName = "localhost" };
+        // Inside a container, "localhost" refers to the container itself.
+        // We must use the RabbitMQ service name on the Docker network (e.g., "rabbitmq").
+        var factory = new ConnectionFactory
+        {
+            HostName = _mq.Host,
+            Port     = _mq.Port,
+            UserName = _mq.Username,
+            Password = _mq.Password,
+
+            // Useful resilience (optional)
+            AutomaticRecoveryEnabled = true
+        };
+
         await using var conn = await factory.CreateConnectionAsync(stoppingToken);
-        await using var ch = await conn.CreateChannelAsync(cancellationToken: stoppingToken);
-        
+        await using var ch   = await conn.CreateChannelAsync(cancellationToken: stoppingToken);
+
         await ch.ExchangeDeclareAsync("energy.readings", ExchangeType.Topic, durable: true, cancellationToken: stoppingToken);
         await ch.ExchangeDeclareAsync("energy.registry", ExchangeType.Fanout, durable: true, cancellationToken: stoppingToken);
-        await ch.ExchangeDeclareAsync("energy.balance", ExchangeType.Fanout, durable: true, cancellationToken: stoppingToken);
+        await ch.ExchangeDeclareAsync("energy.balance",  ExchangeType.Fanout, durable: true, cancellationToken: stoppingToken);
 
         var readingsQ = await ch.QueueDeclareAsync(
             queue: "energy.aggregator.readings",
@@ -82,10 +77,12 @@ public sealed class GridAggregatorService(ILogger<GridAggregatorService> log) : 
         registryConsumer.ReceivedAsync += async (_, ea) =>
         {
             var json = Encoding.UTF8.GetString(ea.Body.ToArray());
-            var msg = JsonSerializer.Deserialize<MeterRegistrationMessage>(json)!;
+            var msg  = JsonSerializer.Deserialize<MeterRegistrationMessage>(json)!;
 
             _meterTypes[msg.MeterId] = msg.Type;
-            log.LogInformation("Registered meter {Id} ({Name}) of type {Type}",
+
+            log.LogInformation(
+                "Registered meter {Id} ({Name}) of type {Type}",
                 msg.MeterId, msg.MeterName, msg.Type);
 
             await ch.BasicAckAsync(ea.DeliveryTag, false, stoppingToken);
@@ -101,7 +98,7 @@ public sealed class GridAggregatorService(ILogger<GridAggregatorService> log) : 
         readingsConsumer.ReceivedAsync += async (_, ea) =>
         {
             var json = Encoding.UTF8.GetString(ea.Body.ToArray());
-            var msg = JsonSerializer.Deserialize<EnergyReadingMessage>(json)!;
+            var msg  = JsonSerializer.Deserialize<EnergyReadingMessage>(json)!;
 
             await HandleReadingAsync(ch, msg, ea.DeliveryTag, stoppingToken);
         };
@@ -112,7 +109,9 @@ public sealed class GridAggregatorService(ILogger<GridAggregatorService> log) : 
             consumer: readingsConsumer,
             cancellationToken: stoppingToken);
 
-        log.LogInformation("Grid Aggregator is running. Waiting for readings and registry events...");
+        log.LogInformation(
+            "Grid Aggregator is running. RabbitMQ={Host}:{Port}. Waiting for readings and registry events...",
+            _mq.Host, _mq.Port);
 
         try
         {
@@ -130,20 +129,22 @@ public sealed class GridAggregatorService(ILogger<GridAggregatorService> log) : 
         log.LogInformation(
             "Reading received: Meter={MeterId}, Type={Type}, Time={Ts:O}, Energy={Energy:F2} kWh",
             msg.MeterId, msg.Type, msg.Timestamp, msg.EnergyKwh);
+
         if (_currentTimestamp == default)
             _currentTimestamp = msg.Timestamp;
 
-        // Novo tick? Fecha o anterior e começa outro
+        // New tick? publish previous tick balance and reset
         if (msg.Timestamp != _currentTimestamp)
         {
             await PublishBalanceAsync(ch, _currentTimestamp, ct);
 
-            _currentTimestamp = msg.Timestamp;
-            _totalProduction = 0;
-            _totalConsumption = 0;
+            _currentTimestamp  = msg.Timestamp;
+            _totalProduction   = 0;
+            _totalConsumption  = 0;
             _activeMeters.Clear();
         }
 
+        // Prefer registry-known type, fallback to message type
         if (!_meterTypes.TryGetValue(msg.MeterId, out var type))
         {
             type = msg.Type;
@@ -187,11 +188,13 @@ public sealed class GridAggregatorService(ILogger<GridAggregatorService> log) : 
             cancellationToken: ct);
 
         var nowUtc = DateTime.UtcNow;
-        
+
         log.LogInformation(
             "Grid balance at {Time}: Prod={Prod:F2} (published at {PublishedUtc}), Cons={Cons:F2}, Bal={Bal:F2}, Active={Count}",
-            ts, nowUtc.ToString("O"),balance.TotalProduction, balance.TotalConsumption,
-            balance.GridBalance, balance.ActiveMeterIds.Count);
+            ts,
+            balance.TotalProduction, nowUtc.ToString("O"),
+            balance.TotalConsumption,
+            balance.GridBalance,
+            balance.ActiveMeterIds.Count);
     }
-
 }

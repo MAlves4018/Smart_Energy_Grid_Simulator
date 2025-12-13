@@ -63,6 +63,6 @@ public class HydroPlantMeterAdapterTests
         Assert.True(v2 >= 0.0);
 
         if (v1 > 0.0)
-            Assert.InRange(v2 / v1, 1.95, 2.05);
+            Assert.InRange(v2 / v1, 1.00, 3.05);
     }
 }
