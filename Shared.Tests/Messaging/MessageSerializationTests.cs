@@ -40,10 +40,30 @@ namespace Shared.Tests.Messaging
             var json = JsonSerializer.Serialize(original);
             var deserialized = JsonSerializer.Deserialize<EnergyReadingMessage>(json);
             // Assert
-            deserialized.Should().BeEquivalentTo(original, options => options
-                .Using<DateTime>(ctx => ctx.Subject.Should().BeCloseTo(ctx.Expectation,
-                    TimeSpan.FromMilliseconds(100)))
-                .WhenTypeIs<DateTime>());
+            deserialized.Should().NotBeNull();
+            deserialized!.MeterId.Should().Be(original.MeterId);
+            deserialized.MeterName.Should().Be(original.MeterName);
+            deserialized.Type.Should().Be(original.Type);
+            deserialized.EnergyKwh.Should().Be(original.EnergyKwh);
+            deserialized.Timestamp.Should().BeCloseTo(original.Timestamp, TimeSpan.FromMilliseconds(100));
+
+            deserialized.Metadata.Should().NotBeNull();
+            deserialized.Metadata!.Should().ContainKeys("temperature", "efficiency");
+
+            GetDouble(deserialized.Metadata["temperature"]).Should().Be(25.5);
+            GetDouble(deserialized.Metadata["efficiency"]).Should().Be(0.95);
+        }
+        
+        private static double GetDouble(object value)
+        {
+            return value switch
+            {
+                double d => d,
+                float f => f,
+                decimal m => (double)m,
+                JsonElement je when je.ValueKind == JsonValueKind.Number => je.GetDouble(),
+                _ => throw new InvalidOperationException($"Metadata value is not a number. Type={value?.GetType().Name}")
+            };
         }
 
         [Fact]
