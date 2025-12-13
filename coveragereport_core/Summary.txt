@@ -1,47 +1,47 @@
 Summary
-  Generated on: 13/12/2025 - 19:21:50
-  Coverage date: 13/12/2025 - 19:21:34 - 13/12/2025 - 19:21:37
+  Generated on: 13/12/2025 - 20:00:31
+  Coverage date: 13/12/2025 - 20:00:24 - 13/12/2025 - 20:00:29
   Parser: MultiReport (4x Cobertura)
   Assemblies: 3
   Classes: 35
   Files: 31
-  Line coverage: 71.5%
-  Covered lines: 672
-  Uncovered lines: 267
+  Line coverage: 89.2%
+  Covered lines: 838
+  Uncovered lines: 101
   Coverable lines: 939
   Total lines: 2276
-  Branch coverage: 72.2% (232 of 321)
-  Covered branches: 232
+  Branch coverage: 83.8% (269 of 321)
+  Covered branches: 269
   Total branches: 321
-  Method coverage: 73.2% (140 of 191)
-  Full method coverage: 68.5% (131 of 191)
-  Covered methods: 140
-  Fully covered methods: 131
+  Method coverage: 96.8% (185 of 191)
+  Full method coverage: 92.1% (176 of 191)
+  Covered methods: 185
+  Fully covered methods: 176
   Total methods: 191
 
 Aggregator                                                                44.3%
   Aggregator.GridAggregatorService                                        44.3%
 
-Energy Meter Simulation                                                   75.3%
-  Energy_Meter_Simulation.Domain.Meters.Consumer.IndustrialFurnace        95.7%
-  Energy_Meter_Simulation.Domain.Meters.Consumer.IndustrialFurnaceMeter      0%
+Energy Meter Simulation                                                   95.9%
+  Energy_Meter_Simulation.Domain.Meters.Consumer.IndustrialFurnace        85.7%
+  Energy_Meter_Simulation.Domain.Meters.Consumer.IndustrialFurnaceMeter    100%
   Energy_Meter_Simulation.Domain.Meters.Consumer.OfficeBuilding            100%
-  Energy_Meter_Simulation.Domain.Meters.Consumer.OfficeBuildingMeter         0%
+  Energy_Meter_Simulation.Domain.Meters.Consumer.OfficeBuildingMeter       100%
   Energy_Meter_Simulation.Domain.Meters.Consumer.ProductionLine            100%
-  Energy_Meter_Simulation.Domain.Meters.Consumer.ProductionLineMeter         0%
-  Energy_Meter_Simulation.Domain.Meters.EnergyMeter                       97.7%
-  Energy_Meter_Simulation.Domain.Meters.MeterFactory                         0%
+  Energy_Meter_Simulation.Domain.Meters.Consumer.ProductionLineMeter       100%
+  Energy_Meter_Simulation.Domain.Meters.EnergyMeter                        100%
+  Energy_Meter_Simulation.Domain.Meters.MeterFactory                      95.8%
   Energy_Meter_Simulation.Domain.Meters.Producers.HydroPlant               100%
-  Energy_Meter_Simulation.Domain.Meters.Producers.HydroPlantMeter            0%
+  Energy_Meter_Simulation.Domain.Meters.Producers.HydroPlantMeter          100%
   Energy_Meter_Simulation.Domain.Meters.Producers.SolarFarm                100%
-  Energy_Meter_Simulation.Domain.Meters.Producers.SolarFarmMeter             0%
+  Energy_Meter_Simulation.Domain.Meters.Producers.SolarFarmMeter           100%
   Energy_Meter_Simulation.Domain.Meters.Producers.WindTurbines             100%
-  Energy_Meter_Simulation.Domain.Meters.Producers.WindTurbinesMeter          0%
+  Energy_Meter_Simulation.Domain.Meters.Producers.WindTurbinesMeter        100%
   Energy_Meter_Simulation.Domain.Time.SimulationClock                     95.1%
   Energy_Meter_Simulation.Domain.Time.TimeInterval                         100%
   Energy_Meter_Simulation.Domain.Weather.StaticWeatherProvider             100%
-  Energy_Meter_Simulation.Domain.Weather.WeatherSample                       0%
-  Energy_Meter_Simulation.Engine.DataRecorder                             62.3%
+  Energy_Meter_Simulation.Domain.Weather.WeatherSample                     100%
+  Energy_Meter_Simulation.Engine.DataRecorder                             88.4%
   Energy_Meter_Simulation.Engine.Optimization.SmartGridOptimizer           100%
   Energy_Meter_Simulation.Engine.Realtime.MeterReading                     100%
   Energy_Meter_Simulation.Engine.Scenario                                  100%
@@ -52,10 +52,10 @@ Energy Meter Simulation                                                   75.3%
   Energy_Meter_Simulation.Engine.SimulationEngine                         91.6%
   Energy_Meter_Simulation.Engine.Weathering.WeatherAdjustedMeter          70.3%
 
-Shared                                                                      88%
+Shared                                                                     100%
   Shared.Messages.EnergyReadingMessage                                     100%
   Shared.Messages.GridBalanceMessage                                       100%
   Shared.Messages.MeterRegistrationMessage                                 100%
-  Shared.MeterConfiguration                                                  0%
+  Shared.MeterConfiguration                                                100%
   Shared.Time.ClockControlMessage                                          100%
   Shared.Time.TimeTickMessage                                              100%

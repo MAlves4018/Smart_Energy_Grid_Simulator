@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<coverage line-rate="0.7095999999999999" branch-rate="0" version="1.9" timestamp="1765650094" lines-covered="22" lines-valid="31" branches-covered="0" branches-valid="2">
+<coverage line-rate="0.8064" branch-rate="0" version="1.9" timestamp="1765652424" lines-covered="25" lines-valid="31" branches-covered="0" branches-valid="2">
   <sources>
     <source>C:\Users\Miguel\UNI\5semestre\NET\Labs\Assignment3\Energy Meter Simulation\Shared\</source>
   </sources>
   <packages>
-    <package name="Shared" line-rate="0.7095999999999999" branch-rate="0" complexity="30">
+    <package name="Shared" line-rate="0.8064" branch-rate="0" complexity="30">
       <classes>
-        <class name="Shared.MeterConfiguration" filename="Abstractions.cs" line-rate="0" branch-rate="1" complexity="3">
+        <class name="Shared.MeterConfiguration" filename="Abstractions.cs" line-rate="1" branch-rate="1" complexity="3">
           <methods>
-            <method name="get_Capacity" signature="()" line-rate="0" branch-rate="1" complexity="1">
+            <method name="get_Capacity" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="41" hits="0" branch="False" />
+                <line number="41" hits="3" branch="False" />
               </lines>
             </method>
-            <method name="get_Efficiency" signature="()" line-rate="0" branch-rate="1" complexity="1">
+            <method name="get_Efficiency" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="42" hits="0" branch="False" />
+                <line number="42" hits="3" branch="False" />
               </lines>
             </method>
-            <method name="get_Count" signature="()" line-rate="0" branch-rate="1" complexity="1">
+            <method name="get_Count" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="43" hits="0" branch="False" />
+                <line number="43" hits="3" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="41" hits="0" branch="False" />
-            <line number="42" hits="0" branch="False" />
-            <line number="43" hits="0" branch="False" />
+            <line number="41" hits="3" branch="False" />
+            <line number="42" hits="3" branch="False" />
+            <line number="43" hits="3" branch="False" />
           </lines>
         </class>
         <class name="Shared.SimulationConfiguration" filename="Configurations.cs" line-rate="0" branch-rate="1" complexity="3">

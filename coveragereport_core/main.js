@@ -218,25 +218,25 @@ var assemblies = [
   {
     "name": "Energy Meter Simulation",
     "classes": [
-      { "name": "Energy_Meter_Simulation.Domain.Meters.Consumer.IndustrialFurnace", "rp": "Energy_Meter_Simulation_IndustrialFurnace.html", "cl": 67, "ucl": 3, "cal": 70, "tl": 131, "cb": 24, "tb": 29, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Energy_Meter_Simulation.Domain.Meters.Consumer.IndustrialFurnaceMeter", "rp": "Energy_Meter_Simulation_IndustrialFurnaceMeter.html", "cl": 0, "ucl": 24, "cal": 24, "tl": 67, "cb": 0, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Energy_Meter_Simulation.Domain.Meters.Consumer.IndustrialFurnace", "rp": "Energy_Meter_Simulation_IndustrialFurnace.html", "cl": 60, "ucl": 10, "cal": 70, "tl": 131, "cb": 21, "tb": 29, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Energy_Meter_Simulation.Domain.Meters.Consumer.IndustrialFurnaceMeter", "rp": "Energy_Meter_Simulation_IndustrialFurnaceMeter.html", "cl": 24, "ucl": 0, "cal": 24, "tl": 67, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Energy_Meter_Simulation.Domain.Meters.Consumer.OfficeBuilding", "rp": "Energy_Meter_Simulation_OfficeBuilding.html", "cl": 30, "ucl": 0, "cal": 30, "tl": 55, "cb": 21, "tb": 22, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Energy_Meter_Simulation.Domain.Meters.Consumer.OfficeBuildingMeter", "rp": "Energy_Meter_Simulation_OfficeBuildingMeter.html", "cl": 0, "ucl": 18, "cal": 18, "tl": 49, "cb": 0, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Energy_Meter_Simulation.Domain.Meters.Consumer.OfficeBuildingMeter", "rp": "Energy_Meter_Simulation_OfficeBuildingMeter.html", "cl": 18, "ucl": 0, "cal": 18, "tl": 49, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Energy_Meter_Simulation.Domain.Meters.Consumer.ProductionLine", "rp": "Energy_Meter_Simulation_ProductionLine.html", "cl": 45, "ucl": 0, "cal": 45, "tl": 90, "cb": 25, "tb": 26, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Energy_Meter_Simulation.Domain.Meters.Consumer.ProductionLineMeter", "rp": "Energy_Meter_Simulation_ProductionLineMeter.html", "cl": 0, "ucl": 18, "cal": 18, "tl": 49, "cb": 0, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Energy_Meter_Simulation.Domain.Meters.EnergyMeter", "rp": "Energy_Meter_Simulation_EnergyMeter.html", "cl": 43, "ucl": 1, "cal": 44, "tl": 123, "cb": 7, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Energy_Meter_Simulation.Domain.Meters.MeterFactory", "rp": "Energy_Meter_Simulation_MeterFactory.html", "cl": 0, "ucl": 24, "cal": 24, "tl": 50, "cb": 0, "tb": 12, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Energy_Meter_Simulation.Domain.Meters.Consumer.ProductionLineMeter", "rp": "Energy_Meter_Simulation_ProductionLineMeter.html", "cl": 18, "ucl": 0, "cal": 18, "tl": 49, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Energy_Meter_Simulation.Domain.Meters.EnergyMeter", "rp": "Energy_Meter_Simulation_EnergyMeter.html", "cl": 44, "ucl": 0, "cal": 44, "tl": 123, "cb": 7, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Energy_Meter_Simulation.Domain.Meters.MeterFactory", "rp": "Energy_Meter_Simulation_MeterFactory.html", "cl": 23, "ucl": 1, "cal": 24, "tl": 50, "cb": 12, "tb": 12, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Energy_Meter_Simulation.Domain.Meters.Producers.HydroPlant", "rp": "Energy_Meter_Simulation_HydroPlant.html", "cl": 20, "ucl": 0, "cal": 20, "tl": 56, "cb": 12, "tb": 14, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Energy_Meter_Simulation.Domain.Meters.Producers.HydroPlantMeter", "rp": "Energy_Meter_Simulation_HydroPlantMeter.html", "cl": 0, "ucl": 19, "cal": 19, "tl": 39, "cb": 0, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Energy_Meter_Simulation.Domain.Meters.Producers.SolarFarm", "rp": "Energy_Meter_Simulation_SolarFarm.html", "cl": 41, "ucl": 0, "cal": 41, "tl": 124, "cb": 19, "tb": 24, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Energy_Meter_Simulation.Domain.Meters.Producers.SolarFarmMeter", "rp": "Energy_Meter_Simulation_SolarFarmMeter.html", "cl": 0, "ucl": 20, "cal": 20, "tl": 51, "cb": 0, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Energy_Meter_Simulation.Domain.Meters.Producers.HydroPlantMeter", "rp": "Energy_Meter_Simulation_HydroPlantMeter.html", "cl": 19, "ucl": 0, "cal": 19, "tl": 39, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Energy_Meter_Simulation.Domain.Meters.Producers.SolarFarm", "rp": "Energy_Meter_Simulation_SolarFarm.html", "cl": 41, "ucl": 0, "cal": 41, "tl": 124, "cb": 20, "tb": 24, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Energy_Meter_Simulation.Domain.Meters.Producers.SolarFarmMeter", "rp": "Energy_Meter_Simulation_SolarFarmMeter.html", "cl": 20, "ucl": 0, "cal": 20, "tl": 51, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Energy_Meter_Simulation.Domain.Meters.Producers.WindTurbines", "rp": "Energy_Meter_Simulation_WindTurbines.html", "cl": 57, "ucl": 0, "cal": 57, "tl": 140, "cb": 25, "tb": 32, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Energy_Meter_Simulation.Domain.Meters.Producers.WindTurbinesMeter", "rp": "Energy_Meter_Simulation_WindTurbinesMeter.html", "cl": 0, "ucl": 26, "cal": 26, "tl": 69, "cb": 0, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Energy_Meter_Simulation.Domain.Time.SimulationClock", "rp": "Energy_Meter_Simulation_SimulationClock.html", "cl": 39, "ucl": 2, "cal": 41, "tl": 111, "cb": 10, "tb": 16, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Energy_Meter_Simulation.Domain.Meters.Producers.WindTurbinesMeter", "rp": "Energy_Meter_Simulation_WindTurbinesMeter.html", "cl": 26, "ucl": 0, "cal": 26, "tl": 69, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Energy_Meter_Simulation.Domain.Time.SimulationClock", "rp": "Energy_Meter_Simulation_SimulationClock.html", "cl": 39, "ucl": 2, "cal": 41, "tl": 111, "cb": 12, "tb": 16, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Energy_Meter_Simulation.Domain.Time.TimeInterval", "rp": "Energy_Meter_Simulation_TimeInterval.html", "cl": 2, "ucl": 0, "cal": 2, "tl": 11, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Energy_Meter_Simulation.Domain.Weather.StaticWeatherProvider", "rp": "Energy_Meter_Simulation_StaticWeatherProvider.html", "cl": 25, "ucl": 0, "cal": 25, "tl": 42, "cb": 10, "tb": 10, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Energy_Meter_Simulation.Domain.Weather.WeatherSample", "rp": "Energy_Meter_Simulation_WeatherSample.html", "cl": 0, "ucl": 3, "cal": 3, "tl": 8, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Energy_Meter_Simulation.Engine.DataRecorder", "rp": "Energy_Meter_Simulation_DataRecorder.html", "cl": 43, "ucl": 26, "cal": 69, "tl": 145, "cb": 15, "tb": 30, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Energy_Meter_Simulation.Domain.Weather.WeatherSample", "rp": "Energy_Meter_Simulation_WeatherSample.html", "cl": 3, "ucl": 0, "cal": 3, "tl": 8, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Energy_Meter_Simulation.Engine.DataRecorder", "rp": "Energy_Meter_Simulation_DataRecorder.html", "cl": 61, "ucl": 8, "cal": 69, "tl": 145, "cb": 28, "tb": 30, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Energy_Meter_Simulation.Engine.Optimization.SmartGridOptimizer", "rp": "Energy_Meter_Simulation_SmartGridOptimizer.html", "cl": 28, "ucl": 0, "cal": 28, "tl": 49, "cb": 21, "tb": 26, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Energy_Meter_Simulation.Engine.Realtime.MeterReading", "rp": "Energy_Meter_Simulation_MeterReading.html", "cl": 5, "ucl": 0, "cal": 5, "tl": 13, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Energy_Meter_Simulation.Engine.Scenario", "rp": "Energy_Meter_Simulation_Scenario.html", "cl": 12, "ucl": 0, "cal": 12, "tl": 93, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
@@ -253,7 +253,7 @@ var assemblies = [
       { "name": "Shared.Messages.EnergyReadingMessage", "rp": "Shared_EnergyReadingMessage.html", "cl": 7, "ucl": 0, "cal": 7, "tl": 51, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Shared.Messages.GridBalanceMessage", "rp": "Shared_GridBalanceMessage.html", "cl": 6, "ucl": 0, "cal": 6, "tl": 51, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Shared.Messages.MeterRegistrationMessage", "rp": "Shared_MeterRegistrationMessage.html", "cl": 4, "ucl": 0, "cal": 4, "tl": 51, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Shared.MeterConfiguration", "rp": "Shared_MeterConfiguration.html", "cl": 0, "ucl": 3, "cal": 3, "tl": 44, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Shared.MeterConfiguration", "rp": "Shared_MeterConfiguration.html", "cl": 3, "ucl": 0, "cal": 3, "tl": 44, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Shared.Time.ClockControlMessage", "rp": "Shared_ClockControlMessage.html", "cl": 2, "ucl": 0, "cal": 2, "tl": 34, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Shared.Time.TimeTickMessage", "rp": "Shared_TimeTickMessage.html", "cl": 3, "ucl": 0, "cal": 3, "tl": 34, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
@@ -269,24 +269,6 @@ var riskHotspotMetrics = [
 ];
 
 var riskHotspots = [
-  {
-    "assembly": "Energy Meter Simulation", "class": "Energy_Meter_Simulation.Domain.Meters.MeterFactory", "reportPath": "Energy_Meter_Simulation_MeterFactory.html", "methodName": "CreateMeter(System.String,System.String,Shared.MeterConfiguration,System.String)", "methodShortName": "CreateMeter(...)", "fileIndex": 0, "line": 11,
-    "metrics": [
-      { "value": 156, "exceeded": true },
-      { "value": 12, "exceeded": false },
-    ]},
-  {
-    "assembly": "Energy Meter Simulation", "class": "Energy_Meter_Simulation.Engine.DataRecorder", "reportPath": "Energy_Meter_Simulation_DataRecorder.html", "methodName": "GetPeakLoad()", "methodShortName": "GetPeakLoad()", "fileIndex": 0, "line": 74,
-    "metrics": [
-      { "value": 42, "exceeded": true },
-      { "value": 6, "exceeded": false },
-    ]},
-  {
-    "assembly": "Energy Meter Simulation", "class": "Energy_Meter_Simulation.Engine.DataRecorder", "reportPath": "Energy_Meter_Simulation_DataRecorder.html", "methodName": "GetMinLoad()", "methodShortName": "GetMinLoad()", "fileIndex": 0, "line": 92,
-    "metrics": [
-      { "value": 42, "exceeded": true },
-      { "value": 6, "exceeded": false },
-    ]},
   {
     "assembly": "Energy Meter Simulation", "class": "Energy_Meter_Simulation.Engine.Optimization.SmartGridOptimizer", "reportPath": "Energy_Meter_Simulation_SmartGridOptimizer.html", "methodName": "BestWindows(System.Double[],System.Int32,System.Int32)", "methodShortName": "BestWindows(...)", "fileIndex": 0, "line": 14,
     "metrics": [

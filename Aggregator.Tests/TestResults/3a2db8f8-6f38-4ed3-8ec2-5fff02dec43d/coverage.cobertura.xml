@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<coverage line-rate="0.3882" branch-rate="0.5714" version="1.9" timestamp="1765650095" lines-covered="66" lines-valid="170" branches-covered="8" branches-valid="14">
+<coverage line-rate="0.3882" branch-rate="0.5714" version="1.9" timestamp="1765652426" lines-covered="66" lines-valid="170" branches-covered="8" branches-valid="14">
   <sources>
     <source>C:\Users\Miguel\UNI\5semestre\NET\Labs\Assignment3\Energy Meter Simulation\</source>
   </sources>
@@ -50,16 +50,16 @@
           <methods>
             <method name=".ctor" signature="(Microsoft.Extensions.Logging.ILogger`1&lt;Aggregator.GridAggregatorService&gt;)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="36" hits="3" branch="False" />
-                <line number="41" hits="3" branch="False" />
-                <line number="43" hits="3" branch="False" />
+                <line number="36" hits="5" branch="False" />
+                <line number="41" hits="5" branch="False" />
+                <line number="43" hits="5" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="36" hits="3" branch="False" />
-            <line number="41" hits="3" branch="False" />
-            <line number="43" hits="3" branch="False" />
+            <line number="36" hits="5" branch="False" />
+            <line number="41" hits="5" branch="False" />
+            <line number="43" hits="5" branch="False" />
           </lines>
         </class>
         <class name="Aggregator.GridAggregatorService/&lt;&gt;c__DisplayClass7_0/&lt;&lt;ExecuteAsync&gt;b__0&gt;d" filename="Aggregator\GridAggregatorService.cs" line-rate="0" branch-rate="1" complexity="1">
@@ -250,156 +250,156 @@
           <methods>
             <method name="MoveNext" signature="()" line-rate="1" branch-rate="1" complexity="8">
               <lines>
-                <line number="129" hits="6" branch="False" />
-                <line number="130" hits="6" branch="False" />
-                <line number="131" hits="6" branch="False" />
-                <line number="132" hits="6" branch="False" />
-                <line number="133" hits="6" branch="True" condition-coverage="100% (2/2)">
+                <line number="129" hits="11" branch="False" />
+                <line number="130" hits="11" branch="False" />
+                <line number="131" hits="11" branch="False" />
+                <line number="132" hits="11" branch="False" />
+                <line number="133" hits="11" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="155" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="134" hits="3" branch="False" />
-                <line number="137" hits="6" branch="True" condition-coverage="100% (2/2)">
+                <line number="134" hits="5" branch="False" />
+                <line number="137" hits="11" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="208" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="138" hits="1" branch="False" />
-                <line number="139" hits="1" branch="False" />
-                <line number="141" hits="1" branch="False" />
-                <line number="142" hits="1" branch="False" />
-                <line number="143" hits="1" branch="False" />
-                <line number="144" hits="1" branch="False" />
-                <line number="145" hits="1" branch="False" />
-                <line number="147" hits="6" branch="True" condition-coverage="100% (2/2)">
+                <line number="138" hits="2" branch="False" />
+                <line number="139" hits="2" branch="False" />
+                <line number="141" hits="2" branch="False" />
+                <line number="142" hits="2" branch="False" />
+                <line number="143" hits="2" branch="False" />
+                <line number="144" hits="2" branch="False" />
+                <line number="145" hits="2" branch="False" />
+                <line number="147" hits="11" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="462" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="148" hits="6" branch="False" />
-                <line number="149" hits="6" branch="False" />
-                <line number="150" hits="6" branch="False" />
-                <line number="151" hits="6" branch="False" />
-                <line number="153" hits="6" branch="True" condition-coverage="100% (2/2)">
+                <line number="148" hits="9" branch="False" />
+                <line number="149" hits="9" branch="False" />
+                <line number="150" hits="9" branch="False" />
+                <line number="151" hits="9" branch="False" />
+                <line number="153" hits="11" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="530" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="154" hits="3" branch="False" />
-                <line number="156" hits="3" branch="False" />
-                <line number="158" hits="6" branch="False" />
-                <line number="160" hits="6" branch="False" />
-                <line number="161" hits="6" branch="False" />
+                <line number="154" hits="7" branch="False" />
+                <line number="156" hits="4" branch="False" />
+                <line number="158" hits="11" branch="False" />
+                <line number="160" hits="11" branch="False" />
+                <line number="161" hits="11" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="129" hits="6" branch="False" />
-            <line number="130" hits="6" branch="False" />
-            <line number="131" hits="6" branch="False" />
-            <line number="132" hits="6" branch="False" />
-            <line number="133" hits="6" branch="True" condition-coverage="100% (2/2)">
+            <line number="129" hits="11" branch="False" />
+            <line number="130" hits="11" branch="False" />
+            <line number="131" hits="11" branch="False" />
+            <line number="132" hits="11" branch="False" />
+            <line number="133" hits="11" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="155" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="134" hits="3" branch="False" />
-            <line number="137" hits="6" branch="True" condition-coverage="100% (2/2)">
+            <line number="134" hits="5" branch="False" />
+            <line number="137" hits="11" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="208" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="138" hits="1" branch="False" />
-            <line number="139" hits="1" branch="False" />
-            <line number="141" hits="1" branch="False" />
-            <line number="142" hits="1" branch="False" />
-            <line number="143" hits="1" branch="False" />
-            <line number="144" hits="1" branch="False" />
-            <line number="145" hits="1" branch="False" />
-            <line number="147" hits="6" branch="True" condition-coverage="100% (2/2)">
+            <line number="138" hits="2" branch="False" />
+            <line number="139" hits="2" branch="False" />
+            <line number="141" hits="2" branch="False" />
+            <line number="142" hits="2" branch="False" />
+            <line number="143" hits="2" branch="False" />
+            <line number="144" hits="2" branch="False" />
+            <line number="145" hits="2" branch="False" />
+            <line number="147" hits="11" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="462" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="148" hits="6" branch="False" />
-            <line number="149" hits="6" branch="False" />
-            <line number="150" hits="6" branch="False" />
-            <line number="151" hits="6" branch="False" />
-            <line number="153" hits="6" branch="True" condition-coverage="100% (2/2)">
+            <line number="148" hits="9" branch="False" />
+            <line number="149" hits="9" branch="False" />
+            <line number="150" hits="9" branch="False" />
+            <line number="151" hits="9" branch="False" />
+            <line number="153" hits="11" branch="True" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="530" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="154" hits="3" branch="False" />
-            <line number="156" hits="3" branch="False" />
-            <line number="158" hits="6" branch="False" />
-            <line number="160" hits="6" branch="False" />
-            <line number="161" hits="6" branch="False" />
+            <line number="154" hits="7" branch="False" />
+            <line number="156" hits="4" branch="False" />
+            <line number="158" hits="11" branch="False" />
+            <line number="160" hits="11" branch="False" />
+            <line number="161" hits="11" branch="False" />
           </lines>
         </class>
         <class name="Aggregator.GridAggregatorService/&lt;PublishBalanceAsync&gt;d__9" filename="Aggregator\GridAggregatorService.cs" line-rate="1" branch-rate="1" complexity="1">
           <methods>
             <method name="MoveNext" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="164" hits="1" branch="False" />
-                <line number="165" hits="1" branch="False" />
-                <line number="166" hits="1" branch="False" />
-                <line number="167" hits="1" branch="False" />
-                <line number="168" hits="1" branch="False" />
-                <line number="169" hits="1" branch="False" />
-                <line number="170" hits="1" branch="False" />
-                <line number="171" hits="1" branch="False" />
-                <line number="173" hits="1" branch="False" />
-                <line number="174" hits="1" branch="False" />
-                <line number="176" hits="1" branch="False" />
-                <line number="177" hits="1" branch="False" />
-                <line number="178" hits="1" branch="False" />
-                <line number="179" hits="1" branch="False" />
-                <line number="181" hits="1" branch="False" />
-                <line number="182" hits="1" branch="False" />
-                <line number="183" hits="1" branch="False" />
-                <line number="184" hits="1" branch="False" />
-                <line number="185" hits="1" branch="False" />
-                <line number="186" hits="1" branch="False" />
-                <line number="187" hits="1" branch="False" />
-                <line number="189" hits="1" branch="False" />
-                <line number="191" hits="1" branch="False" />
-                <line number="192" hits="1" branch="False" />
-                <line number="193" hits="1" branch="False" />
-                <line number="194" hits="1" branch="False" />
-                <line number="195" hits="1" branch="False" />
+                <line number="164" hits="2" branch="False" />
+                <line number="165" hits="2" branch="False" />
+                <line number="166" hits="2" branch="False" />
+                <line number="167" hits="2" branch="False" />
+                <line number="168" hits="2" branch="False" />
+                <line number="169" hits="2" branch="False" />
+                <line number="170" hits="2" branch="False" />
+                <line number="171" hits="2" branch="False" />
+                <line number="173" hits="2" branch="False" />
+                <line number="174" hits="2" branch="False" />
+                <line number="176" hits="2" branch="False" />
+                <line number="177" hits="2" branch="False" />
+                <line number="178" hits="2" branch="False" />
+                <line number="179" hits="2" branch="False" />
+                <line number="181" hits="2" branch="False" />
+                <line number="182" hits="2" branch="False" />
+                <line number="183" hits="2" branch="False" />
+                <line number="184" hits="2" branch="False" />
+                <line number="185" hits="2" branch="False" />
+                <line number="186" hits="2" branch="False" />
+                <line number="187" hits="2" branch="False" />
+                <line number="189" hits="2" branch="False" />
+                <line number="191" hits="2" branch="False" />
+                <line number="192" hits="2" branch="False" />
+                <line number="193" hits="2" branch="False" />
+                <line number="194" hits="2" branch="False" />
+                <line number="195" hits="2" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="164" hits="1" branch="False" />
-            <line number="165" hits="1" branch="False" />
-            <line number="166" hits="1" branch="False" />
-            <line number="167" hits="1" branch="False" />
-            <line number="168" hits="1" branch="False" />
-            <line number="169" hits="1" branch="False" />
-            <line number="170" hits="1" branch="False" />
-            <line number="171" hits="1" branch="False" />
-            <line number="173" hits="1" branch="False" />
-            <line number="174" hits="1" branch="False" />
-            <line number="176" hits="1" branch="False" />
-            <line number="177" hits="1" branch="False" />
-            <line number="178" hits="1" branch="False" />
-            <line number="179" hits="1" branch="False" />
-            <line number="181" hits="1" branch="False" />
-            <line number="182" hits="1" branch="False" />
-            <line number="183" hits="1" branch="False" />
-            <line number="184" hits="1" branch="False" />
-            <line number="185" hits="1" branch="False" />
-            <line number="186" hits="1" branch="False" />
-            <line number="187" hits="1" branch="False" />
-            <line number="189" hits="1" branch="False" />
-            <line number="191" hits="1" branch="False" />
-            <line number="192" hits="1" branch="False" />
-            <line number="193" hits="1" branch="False" />
-            <line number="194" hits="1" branch="False" />
-            <line number="195" hits="1" branch="False" />
+            <line number="164" hits="2" branch="False" />
+            <line number="165" hits="2" branch="False" />
+            <line number="166" hits="2" branch="False" />
+            <line number="167" hits="2" branch="False" />
+            <line number="168" hits="2" branch="False" />
+            <line number="169" hits="2" branch="False" />
+            <line number="170" hits="2" branch="False" />
+            <line number="171" hits="2" branch="False" />
+            <line number="173" hits="2" branch="False" />
+            <line number="174" hits="2" branch="False" />
+            <line number="176" hits="2" branch="False" />
+            <line number="177" hits="2" branch="False" />
+            <line number="178" hits="2" branch="False" />
+            <line number="179" hits="2" branch="False" />
+            <line number="181" hits="2" branch="False" />
+            <line number="182" hits="2" branch="False" />
+            <line number="183" hits="2" branch="False" />
+            <line number="184" hits="2" branch="False" />
+            <line number="185" hits="2" branch="False" />
+            <line number="186" hits="2" branch="False" />
+            <line number="187" hits="2" branch="False" />
+            <line number="189" hits="2" branch="False" />
+            <line number="191" hits="2" branch="False" />
+            <line number="192" hits="2" branch="False" />
+            <line number="193" hits="2" branch="False" />
+            <line number="194" hits="2" branch="False" />
+            <line number="195" hits="2" branch="False" />
           </lines>
         </class>
       </classes>
@@ -524,27 +524,27 @@
           <methods>
             <method name="get_MeterId" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="27" hits="36" branch="False" />
+                <line number="27" hits="64" branch="False" />
               </lines>
             </method>
             <method name="get_MeterName" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="28" hits="12" branch="False" />
+                <line number="28" hits="22" branch="False" />
               </lines>
             </method>
             <method name="get_Type" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="29" hits="18" branch="False" />
+                <line number="29" hits="31" branch="False" />
               </lines>
             </method>
             <method name="get_Timestamp" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="30" hits="22" branch="False" />
+                <line number="30" hits="40" branch="False" />
               </lines>
             </method>
             <method name="get_EnergyKwh" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="31" hits="18" branch="False" />
+                <line number="31" hits="33" branch="False" />
               </lines>
             </method>
             <method name="get_TickNumber" signature="()" line-rate="0" branch-rate="1" complexity="1">
@@ -559,11 +559,11 @@
             </method>
           </methods>
           <lines>
-            <line number="27" hits="36" branch="False" />
-            <line number="28" hits="12" branch="False" />
-            <line number="29" hits="18" branch="False" />
-            <line number="30" hits="22" branch="False" />
-            <line number="31" hits="18" branch="False" />
+            <line number="27" hits="64" branch="False" />
+            <line number="28" hits="22" branch="False" />
+            <line number="29" hits="31" branch="False" />
+            <line number="30" hits="40" branch="False" />
+            <line number="31" hits="33" branch="False" />
             <line number="32" hits="0" branch="False" />
             <line number="33" hits="0" branch="False" />
           </lines>
@@ -602,42 +602,42 @@
           <methods>
             <method name="get_Timestamp" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="46" hits="4" branch="False" />
+                <line number="46" hits="6" branch="False" />
               </lines>
             </method>
             <method name="get_TotalProduction" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="47" hits="5" branch="False" />
+                <line number="47" hits="8" branch="False" />
               </lines>
             </method>
             <method name="get_TotalConsumption" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="48" hits="5" branch="False" />
+                <line number="48" hits="8" branch="False" />
               </lines>
             </method>
             <method name="get_GridBalance" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="49" hits="5" branch="False" />
+                <line number="49" hits="8" branch="False" />
               </lines>
             </method>
             <method name="get_ActiveMeterIds" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="50" hits="5" branch="False" />
+                <line number="50" hits="8" branch="False" />
               </lines>
             </method>
             <method name=".ctor" signature="(System.Collections.Generic.List`1&lt;System.String&gt;)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="44" hits="2" branch="False" />
+                <line number="44" hits="3" branch="False" />
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="46" hits="4" branch="False" />
-            <line number="47" hits="5" branch="False" />
-            <line number="48" hits="5" branch="False" />
-            <line number="49" hits="5" branch="False" />
-            <line number="50" hits="5" branch="False" />
-            <line number="44" hits="2" branch="False" />
+            <line number="46" hits="6" branch="False" />
+            <line number="47" hits="8" branch="False" />
+            <line number="48" hits="8" branch="False" />
+            <line number="49" hits="8" branch="False" />
+            <line number="50" hits="8" branch="False" />
+            <line number="44" hits="3" branch="False" />
           </lines>
         </class>
       </classes>
