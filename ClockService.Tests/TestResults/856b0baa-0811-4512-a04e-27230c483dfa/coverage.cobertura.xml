@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<coverage line-rate="0.2607" branch-rate="0.2" version="1.9" timestamp="1765652426" lines-covered="97" lines-valid="372" branches-covered="4" branches-valid="20">
+<coverage line-rate="0.2607" branch-rate="0.2" version="1.9" timestamp="1765653751" lines-covered="97" lines-valid="372" branches-covered="4" branches-valid="20">
   <sources>
     <source>C:\Users\Miguel\UNI\5semestre\NET\Labs\Assignment3\Energy Meter Simulation\</source>
   </sources>
