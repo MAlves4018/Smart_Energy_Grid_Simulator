@@ -3,7 +3,60 @@
 This project implements a distributed smart-grid simulation composed of multiple independent services that communicate through **RabbitMQ**.
 The system simulates energy meters, aggregates their data, coordinates global simulation time, and supports advanced testing scenarios such as scaling, failure recovery, and load testing.
 
----
+## System Architecture Overview
+
+The system follows a distributed microservice architecture composed of
+independent .NET services communicating asynchronously via RabbitMQ.
+
+Main components:
+- ClockService: Centralized simulation time coordination
+- Simulator(s): Energy producers and consumers
+- Aggregator: Grid balance computation and publication
+- RabbitMQ: Message broker for decoupled communication
+
+Each service runs independently and can be scaled, restarted, or replaced
+without affecting the others.
+
+## Message Flow
+
+1. ClockService publishes TimeTickMessage every simulated interval (15 minutes).
+2. Simulators receive time ticks and generate EnergyReadingMessage.
+3. EnergyReadingMessage is published to RabbitMQ.
+4. Aggregator consumes energy readings, aggregates production and consumption,
+   and publishes GridBalanceMessage.
+5. Grid balance messages can be observed or consumed by external systems.
+
+All communication is asynchronous and event-driven.
+
+## Testing Strategy and Code Coverage
+
+The project includes a comprehensive unit test suite targeting all critical
+business logic.
+
+### Test Projects
+- Shared.Tests: Message serialization and shared logic
+- Simulator.Tests: Energy meter behavior and production/consumption logic
+- Aggregator.Tests: Grid aggregation and balance calculation
+- ClockService.Tests: Time coordination and RabbitMQ interactions
+
+### Test Categories Covered
+- Energy meter logic (producers and consumers)
+- Message serialization/deserialization
+- RabbitMQ publish/subscribe behavior (mocked)
+- Aggregation and grid balance computation
+- Error and edge-case handling
+
+### Code Coverage
+The project targets **≥ 80% code coverage for critical components**, as required.
+Infrastructure code (program bootstrap, hosting, logging configuration) is
+intentionally excluded from coverage evaluation, as it is not business logic.
+
+Coverage reports can be generated using:
+```bash
+dotnet test --collect:"XPlat Code Coverage"
+```
+Coverage files are produced in Cobertura format and can be visualized using ReportGenerator.
+
 
 ## 1. Prerequisites & Setup
 
@@ -37,9 +90,9 @@ dotnet clean
 dotnet build
 ```
 
----
 
-## 2. RabbitMQ Configuration
+
+## RabbitMQ Configuration
 
 RabbitMQ is required for message passing between simulators, aggregator, and the clock service.
 Use Docker to start the RabbitMQ service.
@@ -76,13 +129,13 @@ Scripts/rabbitmq/bash-rabbitmq-down.sh
 .\Scripts\rabbitmq\powerShell-rabbitmq-down.ps1
 ```
 
----
 
-## 3. How to Run the System
+
+## How to Run the System
 
 There are three main execution modes:
 
----
+
 
 ### **A) Parameterized Simulation (choose number of meters + type)**
 
@@ -100,7 +153,7 @@ Scripts/parameters/bash-stop-all.sh
 .\Scripts\parameters\powerShell-stop-all.ps1
 ```
 
----
+
 
 ### **B) Demo Simulation (Clock + Aggregator + 3 meters)**
 
@@ -118,7 +171,7 @@ Scripts/demo/bash-stop-all.sh
 .\Scripts\demo\powerShell-stop-all.ps1
 ```
 
----
+
 
 ### **C) Load Testing (5, 20, 50 simulators automatically)**
 
@@ -134,7 +187,7 @@ Scripts/tests/load/bash-run-load-tests.sh hydro 120
 .\Scripts\tests\load\powerShell-run-load-tests.ps1 -DurationSeconds 120
 ```
 
----
+
 
 ### **D) Failure Scenarios**
 
@@ -166,7 +219,7 @@ Scripts/tests/failures/bash-kill-simulator.sh 1
 .\Scripts\tests\failures\powerShell-kill-simulator.ps1 -SimulatorIndex 1
 ```
 
----
+
 
 ### **E) Dynamic Scaling**
 
@@ -204,9 +257,9 @@ Scripts/tests/scaling/bash-remove-simulator.sh 1
 .\Scripts\tests\scaling\powerShell-remove-simulator.ps1 -SimulatorIndex 1
 ```
 
----
 
-## 4. Troubleshooting Guide
+
+##  Troubleshooting Guide
 
 ### RabbitMQ not starting
 
@@ -222,7 +275,7 @@ Scripts/tests/scaling/bash-remove-simulator.sh 1
   docker start energy-rabbitmq
   ```
 
----
+
 
 ### Scripts are writing logs to the wrong directory
 
@@ -241,7 +294,7 @@ Energy Meter Simulation/
 
 If logs appear inside `Scripts/`, remove old folders and verify `SOLUTION_ROOT` is computed correctly.
 
----
+
 
 ### Processes fail to stop
 
@@ -253,7 +306,7 @@ rm Scripts/parameters/pids.txt
 
 Then restart the system.
 
----
+
 
 ### "Cannot connect to RabbitMQ"
 
@@ -267,7 +320,7 @@ Check:
 telnet localhost 5672
 ```
 
----
+
 
 ### Aggregator receives no messages
 
@@ -278,7 +331,7 @@ Possible causes:
 * RabbitMQ queues not created
   → Check UI: [http://localhost:15672](http://localhost:15672)
 
----
+
 
 ### Having trouble with load tests
 
@@ -290,7 +343,7 @@ Possible causes:
   Get-Process dotnet
   ```
 
----
+
 
 ## Summary
 
