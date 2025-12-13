@@ -1,9 +1,7 @@
-using System;
 using Energy_Meter_Simulation.Engine.Realtime;
 using Shared;
-using Xunit;
 
-namespace TestEnergyMeterSimulation.Engine
+namespace Simulator.Tests.Engine
 {
     /// <summary>
     /// Unit tests for the MeterReading record struct.

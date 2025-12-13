@@ -1,8 +1,6 @@
-using System;
 using Energy_Meter_Simulation.Domain.Weather;
-using Xunit;
 
-namespace TestEnergyMeterSimulation.Weather
+namespace Simulator.Tests.Weather
 {
     /// <summary>
     /// Unit tests for the StaticWeatherProvider.

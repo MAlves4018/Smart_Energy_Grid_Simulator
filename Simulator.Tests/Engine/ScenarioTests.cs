@@ -1,12 +1,8 @@
-using System;
-using System.Linq;
-using Energy_Meter_Simulation.Domain.Meters;
 using Energy_Meter_Simulation.Domain.Meters.Consumer;
 using Energy_Meter_Simulation.Domain.Meters.Producers;
 using Energy_Meter_Simulation.Engine.Scenarios;
-using Xunit;
 
-namespace TestEnergyMeterSimulation.Engine
+namespace Simulator.Tests.Engine
 {
     /// <summary>
     /// Unit tests for predefined scenarios (SummerDay, WinterNight, Emergency).

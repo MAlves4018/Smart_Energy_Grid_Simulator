@@ -1,8 +1,6 @@
-using System;
 using Energy_Meter_Simulation.Domain.Time;
-using Xunit;
 
-namespace TestEnergyMeterSimulation.Time
+namespace Simulator.Tests.Time
 {
     /// <summary>
     /// Unit tests for the TimeInterval record.

@@ -1,13 +1,9 @@
-using System;
-using System.Threading.Tasks;
-using Energy_Meter_Simulation.Domain.Meters;
 using Energy_Meter_Simulation.Domain.Meters.Producers;
 using Energy_Meter_Simulation.Domain.Weather;
 using Energy_Meter_Simulation.Engine.Weathering;
 using Shared;
-using Xunit;
 
-namespace TestEnergyMeterSimulation.Engine
+namespace Simulator.Tests.Engine
 {
     /// <summary>
     /// Unit tests for the WeatherAdjustedMeter decorator.

@@ -10,8 +10,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SimulatorHost", "SimulatorH
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Aggregator", "Aggregator\Aggregator.csproj", "{58653120-93C7-4B72-BF76-4D663C804734}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestEnergyMeterSimulation", "TestEnergyMeterSimulation\TestEnergyMeterSimulation.csproj", "{E385EE7B-1BF6-4BA2-BD0E-894DC97B68AE}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClockService.Tests", "ClockService.Tests\ClockService.Tests.csproj", "{B139D433-7432-48B0-BC12-A395C6BB5B9F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Simulator.Tests", "Simulator.Tests\Simulator.Tests.csproj", "{5DE35FF2-3676-4474-BF78-6B649D7611CD}"
@@ -90,18 +88,6 @@ Global
 		{58653120-93C7-4B72-BF76-4D663C804734}.Release|x64.Build.0 = Release|Any CPU
 		{58653120-93C7-4B72-BF76-4D663C804734}.Release|x86.ActiveCfg = Release|Any CPU
 		{58653120-93C7-4B72-BF76-4D663C804734}.Release|x86.Build.0 = Release|Any CPU
-		{E385EE7B-1BF6-4BA2-BD0E-894DC97B68AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E385EE7B-1BF6-4BA2-BD0E-894DC97B68AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E385EE7B-1BF6-4BA2-BD0E-894DC97B68AE}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{E385EE7B-1BF6-4BA2-BD0E-894DC97B68AE}.Debug|x64.Build.0 = Debug|Any CPU
-		{E385EE7B-1BF6-4BA2-BD0E-894DC97B68AE}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{E385EE7B-1BF6-4BA2-BD0E-894DC97B68AE}.Debug|x86.Build.0 = Debug|Any CPU
-		{E385EE7B-1BF6-4BA2-BD0E-894DC97B68AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E385EE7B-1BF6-4BA2-BD0E-894DC97B68AE}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E385EE7B-1BF6-4BA2-BD0E-894DC97B68AE}.Release|x64.ActiveCfg = Release|Any CPU
-		{E385EE7B-1BF6-4BA2-BD0E-894DC97B68AE}.Release|x64.Build.0 = Release|Any CPU
-		{E385EE7B-1BF6-4BA2-BD0E-894DC97B68AE}.Release|x86.ActiveCfg = Release|Any CPU
-		{E385EE7B-1BF6-4BA2-BD0E-894DC97B68AE}.Release|x86.Build.0 = Release|Any CPU
 		{B139D433-7432-48B0-BC12-A395C6BB5B9F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{B139D433-7432-48B0-BC12-A395C6BB5B9F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B139D433-7432-48B0-BC12-A395C6BB5B9F}.Debug|x64.ActiveCfg = Debug|Any CPU

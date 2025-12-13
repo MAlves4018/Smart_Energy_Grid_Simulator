@@ -1,11 +1,7 @@
-using System;
-using System.IO;
-using Energy_Meter_Simulation.Engine;
 using Energy_Meter_Simulation.Engine.Scenarios;
 using Energy_Meter_Simulation.Presentation;
-using Xunit;
 
-namespace TestEnergyMeterSimulation.Presentation
+namespace Simulator.Tests.Presentation
 {
     /// <summary>
     /// Unit tests for the ConsoleRenderer.

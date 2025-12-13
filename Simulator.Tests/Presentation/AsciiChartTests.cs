@@ -1,10 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
 using Energy_Meter_Simulation.Presentation.Charts;
-using Xunit;
 
-namespace TestEnergyMeterSimulation.Presentation
+namespace Simulator.Tests.Presentation
 {
     /// <summary>
     /// Unit tests for the AsciiChart helper.

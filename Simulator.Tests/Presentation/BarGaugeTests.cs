@@ -1,7 +1,6 @@
 using Energy_Meter_Simulation.Presentation;
-using Xunit;
 
-namespace TestEnergyMeterSimulation.Presentation
+namespace Simulator.Tests.Presentation
 {
     /// <summary>
     /// Unit tests for the BarGauge helper.
