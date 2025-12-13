@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <ExcludeByFile>**/obj/**;**/bin/**</ExcludeByFile>
+    <ExcludeByFile>$(ExcludeByFile);**/Program.cs</ExcludeByFile>
+    <ExcludeByFile>$(ExcludeByFile);**/*Worker*.cs;**/*HostedService*.cs</ExcludeByFile>
+    <ExcludeByFile>$(ExcludeByFile);**/*.g.cs;**/*.Designer.cs;**/*AssemblyInfo.cs</ExcludeByFile>
+    <ExcludeByFile>$(ExcludeByFile);**/Energy Meter Simulation/Tests/**</ExcludeByFile>
+  </PropertyGroup>
+</Project>
