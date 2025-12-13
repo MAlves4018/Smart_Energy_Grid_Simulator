@@ -1,28 +1,28 @@
 Summary
-  Generated on: 13/12/2025 - 19:09:12
-  Coverage date: 13/12/2025 - 19:08:58 - 13/12/2025 - 19:09:03
+  Generated on: 13/12/2025 - 19:21:50
+  Coverage date: 13/12/2025 - 19:21:34 - 13/12/2025 - 19:21:37
   Parser: MultiReport (4x Cobertura)
   Assemblies: 3
-  Classes: 45
-  Files: 41
-  Line coverage: 69.7%
-  Covered lines: 872
-  Uncovered lines: 379
-  Coverable lines: 1251
-  Total lines: 2956
-  Branch coverage: 65.5% (314 of 479)
-  Covered branches: 314
-  Total branches: 479
-  Method coverage: 67.2% (154 of 229)
-  Full method coverage: 61.5% (141 of 229)
-  Covered methods: 154
-  Fully covered methods: 141
-  Total methods: 229
+  Classes: 35
+  Files: 31
+  Line coverage: 71.5%
+  Covered lines: 672
+  Uncovered lines: 267
+  Coverable lines: 939
+  Total lines: 2276
+  Branch coverage: 72.2% (232 of 321)
+  Covered branches: 232
+  Total branches: 321
+  Method coverage: 73.2% (140 of 191)
+  Full method coverage: 68.5% (131 of 191)
+  Covered methods: 140
+  Fully covered methods: 131
+  Total methods: 191
 
 Aggregator                                                                44.3%
   Aggregator.GridAggregatorService                                        44.3%
 
-Energy Meter Simulation                                                   72.5%
+Energy Meter Simulation                                                   75.3%
   Energy_Meter_Simulation.Domain.Meters.Consumer.IndustrialFurnace        95.7%
   Energy_Meter_Simulation.Domain.Meters.Consumer.IndustrialFurnaceMeter      0%
   Energy_Meter_Simulation.Domain.Meters.Consumer.OfficeBuilding            100%
@@ -37,7 +37,6 @@ Energy Meter Simulation                                                   72.5%
   Energy_Meter_Simulation.Domain.Meters.Producers.SolarFarmMeter             0%
   Energy_Meter_Simulation.Domain.Meters.Producers.WindTurbines             100%
   Energy_Meter_Simulation.Domain.Meters.Producers.WindTurbinesMeter          0%
-  Energy_Meter_Simulation.Domain.Meters.ServiceCollectionExtensions          0%
   Energy_Meter_Simulation.Domain.Time.SimulationClock                     95.1%
   Energy_Meter_Simulation.Domain.Time.TimeInterval                         100%
   Energy_Meter_Simulation.Domain.Weather.StaticWeatherProvider             100%
@@ -45,9 +44,6 @@ Energy Meter Simulation                                                   72.5%
   Energy_Meter_Simulation.Engine.DataRecorder                             62.3%
   Energy_Meter_Simulation.Engine.Optimization.SmartGridOptimizer           100%
   Energy_Meter_Simulation.Engine.Realtime.MeterReading                     100%
-  Energy_Meter_Simulation.Engine.Realtime.Observers.ConsoleLiveView          0%
-  Energy_Meter_Simulation.Engine.Realtime.Observers.CsvLiveSink              0%
-  Energy_Meter_Simulation.Engine.Realtime.TelemetryStream                    0%
   Energy_Meter_Simulation.Engine.Scenario                                  100%
   Energy_Meter_Simulation.Engine.ScenarioResult                            100%
   Energy_Meter_Simulation.Engine.Scenarios.EmergencyScenario               100%
@@ -55,17 +51,11 @@ Energy Meter Simulation                                                   72.5%
   Energy_Meter_Simulation.Engine.Scenarios.WinterNightScenario             100%
   Energy_Meter_Simulation.Engine.SimulationEngine                         91.6%
   Energy_Meter_Simulation.Engine.Weathering.WeatherAdjustedMeter          70.3%
-  Energy_Meter_Simulation.Presentation.BarGauge                           52.6%
-  Energy_Meter_Simulation.Presentation.Charts.AsciiChart                  97.2%
-  Energy_Meter_Simulation.Presentation.ConsoleRenderer                    80.2%
-  Energy_Meter_Simulation.Presentation.CsvExporter                        87.7%
 
-Shared                                                                    70.9%
+Shared                                                                      88%
   Shared.Messages.EnergyReadingMessage                                     100%
   Shared.Messages.GridBalanceMessage                                       100%
   Shared.Messages.MeterRegistrationMessage                                 100%
   Shared.MeterConfiguration                                                  0%
-  Shared.RabbitMqTopology                                                    0%
-  Shared.SimulationConfiguration                                             0%
   Shared.Time.ClockControlMessage                                          100%
   Shared.Time.TimeTickMessage                                              100%
